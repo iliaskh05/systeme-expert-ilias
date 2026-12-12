@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Système expert RDV — Ilias Kharbouch
 
-## Getting Started
+Préparation administrative d’un rendez-vous (clinique fictive).  
+Système expert symbolique : faits + règles SI… ALORS. Pas d’IA générative.
 
-First, run the development server:
+Stack : **Next.js** · **Supabase** · déploiement **Vercel**.
+
+## Lancer en local
 
 ```bash
+npm install
+cp .env.example .env.local
+# remplir les clés Supabase (optionnel pour l’inférence seule)
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Ouvrir http://localhost:3000
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Supabase
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Exécuter le SQL de `supabase/migrations/001_systeme_expert.sql` dans le SQL Editor du projet Supabase (ou via CLI `supabase db push` après `supabase link`).
 
-## Learn More
+Variables Vercel / `.env.local` :
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+- `SUPABASE_SERVICE_ROLE_KEY` (recommandé)
 
-To learn more about Next.js, take a look at the following resources:
+## Déployer sur Vercel
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+vercel
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Relier le repo GitHub, ajouter les env vars, déployer.
 
-## Deploy on Vercel
+## Pages
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `/` questionnaire + inférence + trace
+- `/base` faits et règles
+- `/scenarios` A (2 faits) et B (conflit)
+- `/rapport` livrable cours
