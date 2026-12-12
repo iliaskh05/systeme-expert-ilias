@@ -14,13 +14,13 @@ export async function POST(req: Request) {
       if (valeur === null || valeur === "") continue;
       if (typeof valeur !== "string" || !(code in index)) {
         return NextResponse.json(
-          { ok: false, erreur: `Invalid signal: ${code}` },
+          { ok: false, erreur: `Signal invalide : ${code}` },
           { status: 400 },
         );
       }
       if (!(valeur in index[code].valeurs)) {
         return NextResponse.json(
-          { ok: false, erreur: `Invalid value for ${code}` },
+          { ok: false, erreur: `Valeur invalide pour ${code}` },
           { status: 400 },
         );
       }
@@ -29,7 +29,7 @@ export async function POST(req: Request) {
 
     if (Object.keys(faits).length === 0) {
       return NextResponse.json(
-        { ok: false, erreur: "Provide at least one intake signal." },
+        { ok: false, erreur: "Fournissez au moins un signal d'intake." },
         { status: 400 },
       );
     }
@@ -42,7 +42,7 @@ export async function POST(req: Request) {
   } catch (e) {
     console.error(e);
     return NextResponse.json(
-      { ok: false, erreur: "Server error." },
+      { ok: false, erreur: "Erreur serveur." },
       { status: 500 },
     );
   }

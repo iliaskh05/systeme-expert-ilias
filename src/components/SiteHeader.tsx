@@ -2,10 +2,10 @@ import Link from "next/link";
 import { BRAND } from "@/lib/brand";
 
 const links = [
-  { href: "/", label: "Clear my visit" },
-  { href: "/base", label: "Policy library" },
-  { href: "/scenarios", label: "Clearance labs" },
-  { href: "/rapport", label: "Ops brief" },
+  { href: "/", label: "Préparer ma visite" },
+  { href: "/base", label: "Bibliothèque de politiques" },
+  { href: "/scenarios", label: "Labs de clearance" },
+  { href: "/rapport", label: "Rapport" },
 ];
 
 export function SiteHeader({ page }: { page: string }) {
@@ -16,7 +16,7 @@ export function SiteHeader({ page }: { page: string }) {
           <span>
             {BRAND.network} · {BRAND.city}
           </span>
-          <span>Secure session · Member Services {BRAND.support}</span>
+          <span>Session sécurisée · Service membres {BRAND.support}</span>
         </div>
         <div className="border-t border-white/10">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3.5">

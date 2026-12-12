@@ -13,39 +13,39 @@ export default function HomePage() {
           <div className="grid gap-6 p-7 md:grid-cols-[1.35fr_0.65fr] md:p-10">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-blue-bright">
-                {BRAND.portal} · arrival readiness
+                {BRAND.portal} · préparation d&apos;arrivée
               </p>
               <h1 className="mt-3 font-display text-3xl leading-tight md:text-5xl">
-                Clear your visit before you walk through the doors.
+                Préparez votre visite avant d&apos;entrer sur le campus.
               </h1>
               <p className="mt-4 max-w-xl text-sm text-white/70 md:text-base">
-                {BRAND.product} checks appointment confirmation, registration
-                documents, and front-desk steps against ApexCare operating
-                policy — then returns a timed action pathway with a full
-                inference audit.
+                {BRAND.product} vérifie la confirmation du rendez-vous, le
+                dossier d&apos;inscription et les étapes d&apos;accueil selon
+                les politiques ApexCare — puis renvoie un parcours d&apos;actions
+                daté avec l&apos;audit d&apos;inférence complet.
               </p>
             </div>
             <aside className="rounded-2xl border border-white/15 bg-white/5 p-5 text-sm text-white/75 backdrop-blur">
-              <p className="font-semibold text-white">Ops shortcut</p>
+              <p className="font-semibold text-white">Raccourci ops</p>
               <p className="mt-2">
-                Need the sparse-intake or policy-collision demos? Open Clearance
-                labs.
+                Besoin des démos intake partiel ou conflit de politiques ?
+                Ouvrez les labs de clearance.
               </p>
               <Link
                 href="/scenarios"
                 className="mt-4 inline-flex rounded-full bg-white px-4 py-2 text-sm font-semibold text-navy"
               >
-                Open labs →
+                Ouvrir les labs →
               </Link>
             </aside>
           </div>
         </section>
 
         <div className="mb-5 flex flex-wrap gap-2">
-          <span className="chip">4 intake signals</span>
-          <span className="chip">3 forward-chaining policies</span>
-          <span className="chip">Conflict resolution</span>
-          <span className="chip">Audit trail</span>
+          <span className="chip">4 signaux d&apos;intake</span>
+          <span className="chip">3 politiques SI… ALORS</span>
+          <span className="chip">Résolution de conflit</span>
+          <span className="chip">Piste d&apos;audit</span>
         </div>
 
         <FormDossier faits={FAITS} />

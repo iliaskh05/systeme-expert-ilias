@@ -13,8 +13,8 @@ type Memoire = Record<
 >;
 
 /**
- * Forward-chaining clearance engine.
- * Policies are injected; no clinic logic is hard-coded here.
+ * Moteur de clearance à chaînage avant.
+ * Les politiques sont injectées ; aucun métier en dur ici.
  */
 export function executerInference(
   regles: Regle[],
@@ -78,8 +78,8 @@ export function executerInference(
         statut = vrai ? "vrai" : "faux";
         source =
           memoire[code].origine === "initial"
-            ? "intake answer"
-            : `derived by ${memoire[code].regle}`;
+            ? "réponse d'intake"
+            : `déduit par ${memoire[code].regle}`;
       }
       if (statut !== "vrai") applicable = false;
       details.push({
@@ -110,8 +110,8 @@ export function executerInference(
         fait_deduit: null,
         explication:
           ordre.length === 0
-            ? `Cycle ${cycle}: no applicable policy. Stop.`
-            : `Cycle ${cycle}: no remaining applicable policies (fixed point). Stop.`,
+            ? `Cycle ${cycle} : aucune politique applicable. Arrêt.`
+            : `Cycle ${cycle} : plus aucune politique applicable (point fixe). Arrêt.`,
       });
       break;
     }
@@ -123,16 +123,16 @@ export function executerInference(
         a.id - b.id,
     );
     const choisie = conflit[0];
-    let critere = "Single applicable policy — no conflict.";
+    let critere = "Une seule politique applicable — aucun conflit.";
     if (conflit.length > 1) {
       const a = conflit[0];
       const b = conflit[1];
       if (a.priorite !== b.priorite) {
-        critere = `${a.code} before ${b.code}: priority ${a.priorite} beats ${b.priorite}.`;
+        critere = `${a.code} avant ${b.code} : priorité ${a.priorite} plus forte que ${b.priorite}.`;
       } else if (a.conditions.length !== b.conditions.length) {
-        critere = `Equal priority: ${a.code} is more specific.`;
+        critere = `Priorités égales : ${a.code} plus spécifique.`;
       } else {
-        critere = `Tie-break: ${a.code} by declaration order.`;
+        critere = `Égalité : ${a.code} par ordre de déclaration.`;
       }
     }
 
@@ -150,7 +150,7 @@ export function executerInference(
       };
       nouveau = true;
     } else if (memoire[code].valeur !== valeur) {
-      avertissement = ` Conflicting conclusion ignored (${code}).`;
+      avertissement = ` Conclusion contradictoire ignorée (${code}).`;
     }
 
     declenchees.add(choisie.code);
@@ -171,7 +171,7 @@ export function executerInference(
         nouveau,
       },
       message: choisie.message,
-      explication: `Cycle ${cycle}: fired ${choisie.code} (“${choisie.nom}”). Outcome: ${choisie.message.replace(/\.$/, "")}.${avertissement}`,
+      explication: `Cycle ${cycle} : ${choisie.code} (« ${choisie.nom} ») déclenchée. Conclusion : ${choisie.message.replace(/\.$/, "")}.${avertissement}`,
     });
   }
 
@@ -213,7 +213,7 @@ export function executerInference(
         nom: r.nom,
         gravite: r.gravite,
         statut: "bloquee_information" as const,
-        raison: `Missing signal: ${inconnus.map((c) => libelleFait(c.fait_code)).join(", ")}.`,
+        raison: `Information manquante : ${inconnus.map((c) => libelleFait(c.fait_code)).join(", ")}.`,
       });
     } else {
       const c = faux[0];
@@ -223,8 +223,8 @@ export function executerInference(
         gravite: r.gravite,
         statut: "non_applicable" as const,
         raison: c
-          ? `Condition not met: “${c.texte}”.`
-          : "Not applicable.",
+          ? `Condition non remplie : « ${c.texte} ».`
+          : "Non applicable.",
       });
     }
   }

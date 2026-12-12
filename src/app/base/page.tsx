@@ -11,35 +11,36 @@ export default function BasePage() {
       <main className="mx-auto max-w-6xl space-y-6 px-4 py-10">
         <div className="fade-up">
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue">
-            {BRAND.product} · knowledge layer
+            {BRAND.product} · couche de connaissances
           </p>
           <h1 className="mt-2 font-display text-3xl text-navy md:text-4xl">
-            Policy library
+            Bibliothèque de politiques
           </h1>
           <p className="mt-2 text-sm text-muted">
-            Persistence:{" "}
+            Persistance :{" "}
             {sb ? (
-              <span className="font-semibold text-ok">connected</span>
+              <span className="font-semibold text-ok">connectée</span>
             ) : (
               <span className="font-semibold text-warn">
-                offline mode (engine still runs)
+                mode hors ligne (le moteur tourne quand même)
               </span>
             )}
           </p>
         </div>
 
         <section className="shell fade-up p-6">
-          <h2 className="font-display text-2xl text-navy">System role</h2>
+          <h2 className="font-display text-2xl text-navy">Rôle du système</h2>
           <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted">
-            {BRAND.product} is the pre-visit administrative clearance module for{" "}
-            {BRAND.org}. It tells members which operational steps to complete
-            before arrival. It does not provide clinical advice.
+            {BRAND.product} est le module de clearance administrative pré-visite
+            d&apos;{BRAND.org}. Il indique au membre les étapes opérationnelles
+            à finaliser avant l&apos;arrivée. Il ne fournit aucun conseil
+            clinique.
           </p>
         </section>
 
         <section className="shell fade-up p-6">
           <h2 className="mb-4 font-display text-2xl text-navy">
-            Intake signals (4)
+            Signaux d&apos;intake (4)
           </h2>
           <div className="overflow-x-auto rounded-2xl border border-line">
             <table className="w-full border-collapse text-sm">
@@ -47,7 +48,7 @@ export default function BasePage() {
                 <tr className="bg-navy text-left text-white">
                   <th className="px-3 py-2">Code</th>
                   <th className="px-3 py-2">Signal</th>
-                  <th className="px-3 py-2">Values</th>
+                  <th className="px-3 py-2">Valeurs</th>
                 </tr>
               </thead>
               <tbody>
@@ -67,7 +68,7 @@ export default function BasePage() {
 
         <section className="shell fade-up p-6">
           <h2 className="mb-4 font-display text-2xl text-navy">
-            Clearance policies (IF… THEN)
+            Politiques de clearance (SI… ALORS)
           </h2>
           <div className="space-y-3">
             {REGLES.map((r) => (
@@ -81,20 +82,21 @@ export default function BasePage() {
                   </span>
                   {r.nom}{" "}
                   <span className="text-xs font-normal text-muted">
-                    priority {r.priorite} · {r.gravite === "bloquant" ? "required" : "advisory"}
+                    priorité {r.priorite} ·{" "}
+                    {r.gravite === "bloquant" ? "obligatoire" : "conseil"}
                   </span>
                 </p>
                 <p className="mt-2 text-sm">
-                  <strong className="text-blue">IF</strong>{" "}
+                  <strong className="text-blue">SI</strong>{" "}
                   {r.conditions
                     .map((c) => `${c.fait_code} ${c.operateur} ${c.valeur}`)
-                    .join(" AND ")}
+                    .join(" ET ")}
                 </p>
                 <p className="text-sm">
-                  <strong className="text-blue">THEN</strong> {r.conclusion_fait}{" "}
-                  = {r.conclusion_valeur}
+                  <strong className="text-blue">ALORS</strong>{" "}
+                  {r.conclusion_fait} = {r.conclusion_valeur}
                 </p>
-                <p className="mt-2 text-sm italic text-muted">“{r.message}”</p>
+                <p className="mt-2 text-sm italic text-muted">« {r.message} »</p>
                 <p className="mt-1 text-xs text-muted">{r.procedure_clinique}</p>
               </article>
             ))}

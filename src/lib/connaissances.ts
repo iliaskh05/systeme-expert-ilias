@@ -1,59 +1,59 @@
 import type { FaitDef, Regle } from "./types";
 
-/** Intake facts used by VisitClear clearance engine */
+/** Signaux d'intake du moteur VisitClear */
 export const FAITS: FaitDef[] = [
   {
     code: "type_rdv",
-    libelle: "Visit modality",
-    question: "How will this visit take place?",
+    libelle: "Modalité de visite",
+    question: "Comment se déroulera votre visite ?",
     valeurs: {
-      consultation: "In-clinic visit",
-      teleconsultation: "Video visit",
-      examen: "Diagnostic / imaging visit",
+      consultation: "Consultation sur site",
+      teleconsultation: "Visite vidéo",
+      examen: "Examen / imagerie",
     },
     ordre: 1,
   },
   {
     code: "nature_rdv",
-    libelle: "Patient status",
-    question: "Is this a new patient visit or an established follow-up?",
+    libelle: "Statut du patient",
+    question: "S'agit-il d'une première visite ou d'un suivi ?",
     valeurs: {
-      premiere: "New patient",
-      suivi: "Established patient",
+      premiere: "Nouveau patient",
+      suivi: "Patient déjà suivi",
     },
     ordre: 2,
   },
   {
     code: "documents_fournis",
-    libelle: "Registration packet on file",
-    question: "Have you already uploaded your registration documents?",
-    valeurs: { oui: "Yes — on file", non: "No — still needed" },
+    libelle: "Dossier d'inscription en fichier",
+    question: "Avez-vous déjà déposé vos documents d'inscription ?",
+    valeurs: { oui: "Oui — déjà en fichier", non: "Non — encore à fournir" },
     ordre: 3,
   },
   {
     code: "confirmation_recue",
-    libelle: "Appointment confirmation",
-    question: "Did you receive an appointment confirmation from ApexCare?",
-    valeurs: { oui: "Yes, confirmed", non: "No confirmation yet" },
+    libelle: "Confirmation du rendez-vous",
+    question: "Avez-vous reçu une confirmation de rendez-vous d'ApexCare ?",
+    valeurs: { oui: "Oui, confirmé", non: "Pas encore de confirmation" },
     ordre: 4,
   },
 ];
 
-/** Forward-chaining clearance policies */
+/** Politiques SI… ALORS (chaînage avant) */
 export const REGLES: Regle[] = [
   {
     id: 1,
     code: "R1",
-    nom: "Unconfirmed appointment hold",
+    nom: "Rendez-vous non confirmé",
     priorite: 1,
     gravite: "bloquant",
     conclusion_fait: "demarche_confirmation",
-    conclusion_libelle: "Confirmation action",
+    conclusion_libelle: "Action de confirmation",
     conclusion_valeur: "requise",
     message:
-      "Call scheduling to confirm this appointment before traveling to campus. Unconfirmed slots are released automatically.",
+      "Appelez le service de planification pour confirmer ce rendez-vous avant de vous déplacer. Les créneaux non confirmés sont libérés automatiquement.",
     procedure_clinique:
-      "AC-OPS-CONF-01 — Front desk cannot check in an unconfirmed appointment.",
+      "AC-OPS-CONF-01 — L'accueil ne peut pas enregistrer un rendez-vous non confirmé.",
     conditions: [
       { fait_code: "confirmation_recue", operateur: "=", valeur: "non" },
     ],
@@ -61,16 +61,16 @@ export const REGLES: Regle[] = [
   {
     id: 2,
     code: "R2",
-    nom: "New-patient registration gap",
+    nom: "Dossier d'inscription nouveau patient incomplet",
     priorite: 2,
     gravite: "bloquant",
     conclusion_fait: "documents_a_apporter",
-    conclusion_libelle: "Documents checklist",
+    conclusion_libelle: "Documents à apporter",
     conclusion_valeur: "pieces_premiere_consultation",
     message:
-      "Bring a government photo ID, your insurance card, and the completed new-patient registration packet.",
+      "Apportez une pièce d'identité avec photo, votre carte d'assurance et le dossier d'inscription nouveau patient complété.",
     procedure_clinique:
-      "AC-REG-NP-02 — New patients require a complete registration packet before clinical intake.",
+      "AC-REG-NP-02 — Tout nouveau patient doit disposer d'un dossier d'inscription complet avant l'accueil clinique.",
     conditions: [
       { fait_code: "nature_rdv", operateur: "=", valeur: "premiere" },
       { fait_code: "documents_fournis", operateur: "=", valeur: "non" },
@@ -79,16 +79,16 @@ export const REGLES: Regle[] = [
   {
     id: 3,
     code: "R3",
-    nom: "Front-desk packet intake",
+    nom: "Passage à l'accueil pour ouverture du dossier",
     priorite: 3,
     gravite: "conseil",
     conclusion_fait: "accueil_ouverture_dossier",
-    conclusion_libelle: "Front-desk stop",
+    conclusion_libelle: "Passage à l'accueil",
     conclusion_valeur: "a_prevoir",
     message:
-      "Plan a front-desk stop to open your chart. Arrive 20 minutes early with your packet ready.",
+      "Prévoyez un passage à l'accueil pour ouvrir votre dossier. Arrivez 20 minutes en avance avec vos documents prêts.",
     procedure_clinique:
-      "AC-FRD-CHK-03 — New-patient packets are scanned at Welcome Desk A before rooming.",
+      "AC-FRD-CHK-03 — Les dossiers nouveaux patients sont numérisés au Welcome Desk A avant la mise en salle.",
     conditions: [
       {
         fait_code: "documents_a_apporter",
@@ -101,18 +101,18 @@ export const REGLES: Regle[] = [
 
 export const SCENARIOS = {
   A: {
-    titre: "Sparse intake — two facts only",
+    titre: "Intake partiel — deux faits seulement",
     description:
-      "Engine receives new-patient + missing documents. Derives document checklist then front-desk stop. Confirmation is not assumed.",
+      "Le moteur reçoit nouveau patient + documents manquants. Il déduit la liste de documents puis le passage à l'accueil. La confirmation n'est pas inventée.",
     faits: { nature_rdv: "premiere", documents_fournis: "non" } as Record<
       string,
       string
     >,
   },
   B: {
-    titre: "Policy collision — two rules fire together",
+    titre: "Conflit de politiques — deux règles en même temps",
     description:
-      "Confirmation missing and new-patient docs missing. R1 wins on priority, then R2, then R3 via chaining.",
+      "Confirmation manquante et documents nouveau patient manquants. R1 gagne sur la priorité, puis R2, puis R3 par chaînage.",
     faits: {
       type_rdv: "consultation",
       nature_rdv: "premiere",
@@ -121,15 +121,15 @@ export const SCENARIOS = {
     } as Record<string, string>,
   },
   C: {
-    titre: "Unknown signal — incomplete intake",
+    titre: "Signal inconnu — intake incomplet",
     description:
-      "Only visit modality is known. No policy is forced; missing answers stay unknown.",
+      "Seule la modalité de visite est connue. Aucune politique n'est forcée ; les réponses manquantes restent inconnues.",
     faits: { type_rdv: "consultation" } as Record<string, string>,
   },
   D: {
-    titre: "Clear path — established patient",
+    titre: "Parcours libre — patient déjà suivi",
     description:
-      "Confirmed follow-up with documents on file. No clearance actions required.",
+      "Suivi confirmé avec documents en fichier. Aucune action de clearance requise.",
     faits: {
       type_rdv: "consultation",
       nature_rdv: "suivi",

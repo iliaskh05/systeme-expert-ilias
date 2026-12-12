@@ -1,27 +1,27 @@
 # ApexCare VisitClear
 
-Pre-visit **administrative clearance** for **ApexCare Health** (Boston IDN).  
-Forward-chaining policy engine: 4 intake signals · 3 IF…THEN policies · conflict resolution · inference audit.
+Clearance **administrative** pré-visite pour **ApexCare Health** (réseau intégré, Boston).  
+Moteur à chaînage avant : 4 signaux d’intake · 3 politiques SI… ALORS · résolution de conflit · audit d’inférence.
 
-**Live:** https://systeme-expert-ilias.vercel.app  
+**En ligne :** https://systeme-expert-ilias.vercel.app  
 
-**Ops brief (HTML download):** [`public/rapport.html`](./public/rapport.html) · site page [/rapport](https://systeme-expert-ilias.vercel.app/rapport)
+**Rapport HTML :** [`public/rapport.html`](./public/rapport.html) · page [/rapport](https://systeme-expert-ilias.vercel.app/rapport)
 
-Author: **Ilias Kharbouch**
+Auteur : **Ilias Kharbouch**
 
 ---
 
-## Model (course checklist)
+## Modèle (consignes)
 
-| Item | Content |
-|------|---------|
-| Role | Pre-visit admin clearance (ApexCare) |
-| 4 facts | `type_rdv`, `nature_rdv`, `documents_fournis`, `confirmation_recue` |
-| 3 rules | R1 confirmation · R2 new-patient docs · R3 front desk (chains from R2) |
-| Simulation | Lab **A** — exactly 2 facts → R2 then R3 |
-| Conflict | Lab **B** — R1 & R2 → R1 first (priority) |
+| Élément | Contenu |
+|---------|---------|
+| Rôle | Clearance admin. pré-visite (ApexCare) |
+| 4 faits | `type_rdv`, `nature_rdv`, `documents_fournis`, `confirmation_recue` |
+| 3 règles | R1 confirmation · R2 docs nouveau patient · R3 accueil (enchaîne sur R2) |
+| Simulation | Lab **A** — exactement 2 faits → R2 puis R3 |
+| Conflit | Lab **B** — R1 & R2 → R1 d’abord (priorité) |
 
-Full write-up + member/engineering guides: `public/rapport.html`.
+Détail + guides : `public/rapport.html`.
 
 ---
 
@@ -42,54 +42,54 @@ npm run start
 
 ---
 
-## Environment
+## Variables d’environnement
 
-| Variable | Role |
+| Variable | Rôle |
 |----------|------|
-| `NEXT_PUBLIC_SUPABASE_URL` | Supabase project URL |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Public key |
-| `SUPABASE_SERVICE_ROLE_KEY` | Server writes (recommended) |
+| `NEXT_PUBLIC_SUPABASE_URL` | URL projet Supabase |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Clé publique |
+| `SUPABASE_SERVICE_ROLE_KEY` | Écritures serveur (recommandé) |
 
-Engine runs without env; audit persistence needs Supabase.
+Le moteur tourne sans env ; la persistance d’audit nécessite Supabase.
 
 ---
 
 ## Supabase
 
-Run `supabase/migrations/001_systeme_expert.sql` (SQL Editor or CLI after `supabase link`).
+Exécuter `supabase/migrations/001_systeme_expert.sql` (SQL Editor ou CLI après `supabase link`).
 
-Tables: `consultations`, `faits_consultation`, `trace_inference`.
+Tables : `consultations`, `faits_consultation`, `trace_inference`.
 
 ---
 
 ## Vercel
 
-1. Connect `iliaskh05/systeme-expert-ilias`
-2. Set the three env vars (Production + Preview)
-3. `vercel --prod` or push to `master`
+1. Relier `iliaskh05/systeme-expert-ilias`
+2. Ajouter les 3 variables (Production + Preview)
+3. `vercel --prod` ou push sur `master`
 
 ---
 
 ## Routes
 
-| Path | Purpose |
-|------|---------|
-| `/` | Guided intake + VisitClear |
-| `/base` | Policy library |
-| `/scenarios` | Clearance labs A–D |
-| `/rapport` | Ops brief + download |
-| `/rapport.html` | Standalone HTML brief |
+| Chemin | Rôle |
+|--------|------|
+| `/` | Intake guidé + VisitClear |
+| `/base` | Bibliothèque de politiques |
+| `/scenarios` | Labs de clearance A–D |
+| `/rapport` | Rapport + téléchargement |
+| `/rapport.html` | Rapport HTML autonome |
 
-API: `POST /api/inferer` · `GET /api/scenario?id=A`
+API : `POST /api/inferer` · `GET /api/scenario?id=A`
 
 ---
 
-## Layout
+## Structure
 
 ```
 src/lib/brand.ts           # ApexCare / VisitClear
-src/lib/moteur.ts          # forward chaining
-src/lib/connaissances.ts   # facts, policies, labs
-src/lib/persist.ts         # Supabase audit
-public/rapport.html        # downloadable brief
+src/lib/moteur.ts          # chaînage avant
+src/lib/connaissances.ts   # faits, politiques, labs
+src/lib/persist.ts         # audit Supabase
+public/rapport.html        # rapport téléchargeable
 ```

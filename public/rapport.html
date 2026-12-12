@@ -69,20 +69,20 @@
 <body>
 
 <div class="toolbar">
-  <span style="font-size:10.5pt;color:#5b6b82;">ApexCare Health · VisitClear ops brief</span>
+  <span style="font-size:10.5pt;color:#5b6b82;">ApexCare Health · VisitClear — rapport</span>
   <div style="display:flex;gap:8px;flex-wrap:wrap;">
-    <button type="button" onclick="window.print()">Print / PDF</button>
-    <a class="btn secondary" href="/rapport.html" download="apexcare-visitclear-ops-brief.html">Download HTML</a>
+    <button type="button" onclick="window.print()">Imprimer / PDF</button>
+    <a class="btn secondary" href="/rapport.html" download="apexcare-visitclear-rapport.html">Télécharger HTML</a>
   </div>
 </div>
 
 <div class="cover">
-  <p>ApexCare Integrated Delivery Network — Boston, MA</p>
-  <h1>VisitClear<br>Pre-Visit Administrative Clearance</h1>
-  <p><strong>Operations brief</strong> — member guide &amp; engineering notes</p>
-  <p>Author: <strong>Ilias Kharbouch</strong></p>
-  <p>Product stack: Next.js · TypeScript · Supabase · Vercel</p>
-  <span class="badge">Forward-chaining policy engine · administrative only</span>
+  <p>Réseau intégré ApexCare — Boston, MA</p>
+  <h1>VisitClear<br>Clearance administrative pré-visite</h1>
+  <p><strong>Rapport</strong> — guide membre &amp; notes techniques</p>
+  <p>Auteur : <strong>Ilias Kharbouch</strong></p>
+  <p>Stack : Next.js · TypeScript · Supabase · Vercel</p>
+  <span class="badge">Moteur de politiques à chaînage avant · administratif uniquement</span>
 </div>
 
 <h2>Sommaire</h2>
@@ -112,38 +112,38 @@
 <table>
   <thead><tr><th>Code</th><th>Signal</th><th>Valeurs</th></tr></thead>
   <tbody>
-    <tr><td><code>type_rdv</code></td><td>Visit modality</td><td>consultation · teleconsultation · examen</td></tr>
-    <tr><td><code>nature_rdv</code></td><td>Patient status</td><td>premiere (new) · suivi (established)</td></tr>
-    <tr><td><code>documents_fournis</code></td><td>Registration packet on file</td><td>oui · non</td></tr>
-    <tr><td><code>confirmation_recue</code></td><td>Appointment confirmation</td><td>oui · non</td></tr>
+    <tr><td><code>type_rdv</code></td><td>Modalité de visite</td><td>consultation · teleconsultation · examen</td></tr>
+    <tr><td><code>nature_rdv</code></td><td>Statut du patient</td><td>premiere (nouveau) · suivi (déjà suivi)</td></tr>
+    <tr><td><code>documents_fournis</code></td><td>Dossier d’inscription en fichier</td><td>oui · non</td></tr>
+    <tr><td><code>confirmation_recue</code></td><td>Confirmation du rendez-vous</td><td>oui · non</td></tr>
   </tbody>
 </table>
 
 <h3>1.3 Trois politiques SI… ALORS</h3>
 <table>
-  <thead><tr><th>Policy</th><th>Priority</th><th>IF</th><th>THEN</th></tr></thead>
+  <thead><tr><th>Politique</th><th>Priorité</th><th>SI</th><th>ALORS</th></tr></thead>
   <tbody>
     <tr>
-      <td><strong>R1</strong> Unconfirmed appointment hold</td>
+      <td><strong>R1</strong> Rendez-vous non confirmé</td>
       <td>1</td>
       <td><code>confirmation_recue = non</code></td>
-      <td><code>demarche_confirmation = requise</code><br>Call scheduling before travel.<br><em>AC-OPS-CONF-01</em></td>
+      <td><code>demarche_confirmation = requise</code><br>Appeler la planification avant de se déplacer.<br><em>AC-OPS-CONF-01</em></td>
     </tr>
     <tr>
-      <td><strong>R2</strong> New-patient registration gap</td>
+      <td><strong>R2</strong> Dossier nouveau patient incomplet</td>
       <td>2</td>
-      <td><code>nature_rdv = premiere</code> AND <code>documents_fournis = non</code></td>
-      <td><code>documents_a_apporter = pieces_premiere_consultation</code><br>Photo ID, insurance card, new-patient packet.<br><em>AC-REG-NP-02</em></td>
+      <td><code>nature_rdv = premiere</code> ET <code>documents_fournis = non</code></td>
+      <td><code>documents_a_apporter = pieces_premiere_consultation</code><br>Pièce d’identité, carte d’assurance, dossier d’inscription.<br><em>AC-REG-NP-02</em></td>
     </tr>
     <tr>
-      <td><strong>R3</strong> Front-desk packet intake</td>
+      <td><strong>R3</strong> Passage à l’accueil</td>
       <td>3</td>
-      <td><code>documents_a_apporter = pieces_premiere_consultation</code><br>(derived by R2)</td>
-      <td><code>accueil_ouverture_dossier = a_prevoir</code><br>Arrive 20 min early at Welcome Desk A.<br><em>AC-FRD-CHK-03</em></td>
+      <td><code>documents_a_apporter = pieces_premiere_consultation</code><br>(déduit par R2)</td>
+      <td><code>accueil_ouverture_dossier = a_prevoir</code><br>Arriver 20 min en avance au Welcome Desk A.<br><em>AC-FRD-CHK-03</em></td>
     </tr>
   </tbody>
 </table>
-<p>R3 depends on a fact derived by R2 — classic forward chaining.</p>
+<p>R3 dépend d’un fait déduit par R2 — chaînage avant classique.</p>
 
 <h3>1.4 Simulation — exactement deux faits</h3>
 <ul>
@@ -151,14 +151,14 @@
   <li><code>documents_fournis = non</code></li>
 </ul>
 <table>
-  <thead><tr><th>Cycle</th><th>Applicable</th><th>Fired</th><th>Derived</th></tr></thead>
+  <thead><tr><th>Cycle</th><th>Applicables</th><th>Déclenchée</th><th>Déduit</th></tr></thead>
   <tbody>
     <tr><td>1</td><td>R2</td><td>R2</td><td>documents_a_apporter = pieces_premiere_consultation</td></tr>
     <tr><td>2</td><td>R3</td><td>R3</td><td>accueil_ouverture_dossier = a_prevoir</td></tr>
-    <tr><td>3</td><td>none</td><td>halt</td><td>—</td></tr>
+    <tr><td>3</td><td>aucune</td><td>arrêt</td><td>—</td></tr>
   </tbody>
 </table>
-<p>R1 is not forced: confirmation was not supplied. Lab pack <strong>A</strong> in the app.</p>
+<p>R1 n’est pas forcée : la confirmation n’a pas été fournie. Pack lab <strong>A</strong> dans l’application.</p>
 
 <h3>1.5 Cas de conflit — deux règles applicables</h3>
 <ul>
@@ -168,42 +168,42 @@
   <li>confirmation_recue = non</li>
 </ul>
 <table>
-  <thead><tr><th>Cycle</th><th>Conflict set</th><th>Fired</th><th>Why</th></tr></thead>
+  <thead><tr><th>Cycle</th><th>Ensemble de conflit</th><th>Déclenchée</th><th>Pourquoi</th></tr></thead>
   <tbody>
-    <tr><td>1</td><td>R1, R2</td><td><strong>R1</strong></td><td>priority 1 beats 2</td></tr>
-    <tr><td>2</td><td>R2</td><td>R2</td><td>remaining applicable (R1 refracted)</td></tr>
-    <tr><td>3</td><td>R3</td><td>R3</td><td>enabled by R2 derivation</td></tr>
-    <tr><td>4</td><td>none</td><td>halt</td><td>fixed point</td></tr>
+    <tr><td>1</td><td>R1, R2</td><td><strong>R1</strong></td><td>priorité 1 plus forte que 2</td></tr>
+    <tr><td>2</td><td>R2</td><td>R2</td><td>seule restante (R1 en réfraction)</td></tr>
+    <tr><td>3</td><td>R3</td><td>R3</td><td>rendue possible par la déduction de R2</td></tr>
+    <tr><td>4</td><td>aucune</td><td>arrêt</td><td>point fixe</td></tr>
   </tbody>
 </table>
-<p class="note">Lab pack <strong>B</strong> in Clearance labs. Packs C (unknown) and D (cleared established visit) complete coverage.</p>
+<p class="note">Pack lab <strong>B</strong> dans Labs de clearance. Les packs C (inconnu) et D (visite déjà suivie sans blocage) complètent la couverture.</p>
 
 <h2 id="guide-user">2. Guide utilisateur / membre</h2>
 
 <h3>2.1 Parcours principal</h3>
 <ol>
-  <li>Open <strong>Clear my visit</strong>.</li>
-  <li>Answer the guided intake (one signal per step). Unknown is allowed.</li>
-  <li>Run <strong>VisitClear</strong>.</li>
-  <li>Read the action pathway, working memory, and inference audit.</li>
+  <li>Ouvrir <strong>Préparer ma visite</strong>.</li>
+  <li>Répondre à l’intake guidé (un signal par étape). « Non renseigné » est autorisé.</li>
+  <li>Lancer <strong>VisitClear</strong>.</li>
+  <li>Lire le parcours d’actions, la mémoire de travail et l’audit d’inférence.</li>
 </ol>
 
 <h3>2.2 Pages</h3>
 <table>
-  <thead><tr><th>Route</th><th>Purpose</th></tr></thead>
+  <thead><tr><th>Route</th><th>Rôle</th></tr></thead>
   <tbody>
-    <tr><td><code>/</code></td><td>Guided intake + clearance result</td></tr>
-    <tr><td><code>/base</code></td><td>Policy library (facts + IF…THEN)</td></tr>
-    <tr><td><code>/scenarios</code></td><td>Clearance labs A–D</td></tr>
-    <tr><td><code>/rapport</code></td><td>This brief + download</td></tr>
+    <tr><td><code>/</code></td><td>Intake guidé + résultat de clearance</td></tr>
+    <tr><td><code>/base</code></td><td>Bibliothèque de politiques (faits + SI…ALORS)</td></tr>
+    <tr><td><code>/scenarios</code></td><td>Labs de clearance A–D</td></tr>
+    <tr><td><code>/rapport</code></td><td>Ce rapport + téléchargement</td></tr>
   </tbody>
 </table>
 
 <h3>2.3 Verdicts</h3>
 <ul>
-  <li><strong>Clearance blocked</strong> — required actions derived.</li>
-  <li><strong>Clearance incomplete</strong> — policies waiting on missing signals.</li>
-  <li><strong>Cleared to proceed</strong> — no holds from the current policy set.</li>
+  <li><strong>Clearance bloquée</strong> — actions obligatoires déduites.</li>
+  <li><strong>Clearance incomplète</strong> — politiques en attente de signaux manquants.</li>
+  <li><strong>Autorisé à poursuivre</strong> — aucun blocage avec le jeu de politiques actuel.</li>
 </ul>
 
 <h2 id="guide-tech">3. Notes techniques</h2>
@@ -217,14 +217,14 @@
 
 <h3>3.2 Architecture</h3>
 <table>
-  <thead><tr><th>Path</th><th>Role</th></tr></thead>
+  <thead><tr><th>Fichier</th><th>Rôle</th></tr></thead>
   <tbody>
-    <tr><td><code>src/lib/connaissances.ts</code></td><td>Facts, policies, lab packs</td></tr>
-    <tr><td><code>src/lib/moteur.ts</code></td><td>Forward-chaining engine</td></tr>
-    <tr><td><code>src/lib/persist.ts</code></td><td>Supabase audit write</td></tr>
+    <tr><td><code>src/lib/connaissances.ts</code></td><td>Faits, politiques, packs lab</td></tr>
+    <tr><td><code>src/lib/moteur.ts</code></td><td>Moteur à chaînage avant</td></tr>
+    <tr><td><code>src/lib/persist.ts</code></td><td>Écriture d’audit Supabase</td></tr>
     <tr><td><code>src/app/api/inferer</code></td><td>POST clearance</td></tr>
-    <tr><td><code>src/app/api/scenario</code></td><td>GET lab pack</td></tr>
-    <tr><td><code>public/rapport.html</code></td><td>This document</td></tr>
+    <tr><td><code>src/app/api/scenario</code></td><td>GET pack lab</td></tr>
+    <tr><td><code>public/rapport.html</code></td><td>Ce document</td></tr>
   </tbody>
 </table>
 
@@ -234,7 +234,7 @@
   <li><code>faits_consultation</code></li>
   <li><code>trace_inference</code></li>
 </ul>
-<p>Schema: <code>supabase/migrations/001_systeme_expert.sql</code>.</p>
+<p>Schéma : <code>supabase/migrations/001_systeme_expert.sql</code>.</p>
 
 <h3>3.4 Différenciation produit</h3>
 <p>
@@ -253,11 +253,11 @@ npm run dev</pre>
 
 <h2 id="readme">5. README</h2>
 <p>
-  <code>README.md</code> couvre l’installation. Ce fichier HTML est le brief ops
-  (modèle + guides). Print → Save as PDF pour la remise.
+  <code>README.md</code> couvre l’installation. Ce fichier HTML est le rapport
+  (modèle + guides). Imprimer → Enregistrer en PDF pour la remise.
 </p>
 
-<p class="fin">— End of brief — Ilias Kharbouch — ApexCare Health / VisitClear —</p>
+<p class="fin">— Fin du rapport — Ilias Kharbouch — ApexCare Health / VisitClear —</p>
 
 </body>
 </html>

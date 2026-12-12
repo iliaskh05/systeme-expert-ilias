@@ -7,19 +7,19 @@ const VERDICTS: Record<
   { titre: string; classe: string; texte: string }
 > = {
   a_completer: {
-    titre: "Clearance blocked",
+    titre: "Clearance bloquée",
     classe: "border-amber-300 bg-[#fff7ed] text-[#7c2d12]",
-    texte: "Complete the action plan below before arriving on campus.",
+    texte: "Complétez le parcours d'actions ci-dessous avant d'arriver sur le campus.",
   },
   verification_incomplete: {
-    titre: "Clearance incomplete",
+    titre: "Clearance incomplète",
     classe: "border-sky-300 bg-sky-50 text-sky-950",
-    texte: "Some policies could not be evaluated — intake signals are missing.",
+    texte: "Certaines politiques n'ont pas pu être évaluées — des signaux manquent.",
   },
   aucun_blocage: {
-    titre: "Cleared to proceed",
+    titre: "Autorisé à poursuivre",
     classe: "border-emerald-300 bg-emerald-50 text-emerald-950",
-    texte: "No administrative holds from the current policy set.",
+    texte: "Aucun blocage administratif avec le jeu de politiques actuel.",
   },
 };
 
@@ -37,15 +37,17 @@ export function ResultatView({ r }: { r: ResultatInference }) {
         <p className="mt-1 text-sm opacity-90">{v.texte}</p>
         {r.consultation ? (
           <p className="mt-2 text-xs opacity-70">
-            Audit trail saved · case {r.consultation.id.slice(0, 8)}…
+            Trace enregistrée · dossier {r.consultation.id.slice(0, 8)}…
           </p>
         ) : null}
       </div>
 
       <section>
-        <h3 className="mb-3 font-display text-xl text-navy">Action pathway</h3>
+        <h3 className="mb-3 font-display text-xl text-navy">
+          Parcours d&apos;actions
+        </h3>
         {r.demarches.length === 0 ? (
-          <p className="text-sm text-muted">No actions required.</p>
+          <p className="text-sm text-muted">Aucune action requise.</p>
         ) : (
           <ol className="relative space-y-0 border-l-2 border-blue/30 pl-5">
             {r.demarches.map((d, i) => (
@@ -61,11 +63,11 @@ export function ResultatView({ r }: { r: ResultatInference }) {
                         : "bg-ice text-blue"
                     }`}
                   >
-                    {d.gravite === "bloquant" ? "Required" : "Recommended"}
+                    {d.gravite === "bloquant" ? "Obligatoire" : "Conseil"}
                   </span>
                   {d.message}
                   <span className="mt-1 block text-xs text-muted">
-                    Policy {d.regle} — {d.nom}
+                    Politique {d.regle} — {d.nom}
                   </span>
                 </div>
               </li>
@@ -77,7 +79,7 @@ export function ResultatView({ r }: { r: ResultatInference }) {
       {r.non_declenchees.length > 0 ? (
         <section>
           <h3 className="mb-3 font-display text-xl text-navy">
-            Policies not fired
+            Politiques non déclenchées
           </h3>
           <ul className="space-y-2 text-sm">
             {r.non_declenchees.map((n) => (
@@ -95,14 +97,16 @@ export function ResultatView({ r }: { r: ResultatInference }) {
       ) : null}
 
       <section>
-        <h3 className="mb-3 font-display text-xl text-navy">Working memory</h3>
+        <h3 className="mb-3 font-display text-xl text-navy">
+          Mémoire de travail
+        </h3>
         <div className="overflow-x-auto rounded-2xl border border-line">
           <table className="w-full border-collapse text-sm">
             <thead>
               <tr className="bg-navy text-left text-white">
-                <th className="px-3 py-2 font-medium">Fact</th>
-                <th className="px-3 py-2 font-medium">Value</th>
-                <th className="px-3 py-2 font-medium">Origin</th>
+                <th className="px-3 py-2 font-medium">Fait</th>
+                <th className="px-3 py-2 font-medium">Valeur</th>
+                <th className="px-3 py-2 font-medium">Origine</th>
               </tr>
             </thead>
             <tbody>
@@ -113,7 +117,7 @@ export function ResultatView({ r }: { r: ResultatInference }) {
                   <td className="px-3 py-2 text-xs text-muted">
                     {f.origine === "initial"
                       ? "intake"
-                      : `derived (${f.regle}, cycle ${f.cycle})`}
+                      : `déduit (${f.regle}, cycle ${f.cycle})`}
                   </td>
                 </tr>
               ))}
@@ -127,7 +131,7 @@ export function ResultatView({ r }: { r: ResultatInference }) {
         className="rounded-2xl border border-navy/15 bg-gradient-to-b from-[#eef4ff] to-white p-5"
       >
         <h3 className="mb-4 font-display text-xl text-navy">
-          Inference audit ({r.etapes.length} cycle
+          Audit d&apos;inférence ({r.etapes.length} cycle
           {r.etapes.length > 1 ? "s" : ""})
         </h3>
         <ol className="space-y-4">
@@ -135,21 +139,21 @@ export function ResultatView({ r }: { r: ResultatInference }) {
             <li key={e.cycle} className="border-l-4 border-blue pl-4 text-sm">
               <p className="font-semibold text-navy">
                 Cycle {e.cycle}
-                {e.type === "fin" ? " — halt" : ""}
+                {e.type === "fin" ? " — arrêt" : ""}
               </p>
               {e.type === "declenchement" ? (
                 <>
                   <p className="mt-1 text-muted">
-                    Conflict set: {e.ensemble_conflit.join(", ")}
+                    Ensemble de conflit : {e.ensemble_conflit.join(", ")}
                     {e.ensemble_conflit.length > 1 ? " (collision)" : ""}
                   </p>
                   <p>
-                    Fired: <strong>{e.regle}</strong> — {e.regle_nom}
+                    Déclenchée : <strong>{e.regle}</strong> — {e.regle_nom}
                   </p>
                   <p className="text-warn">{e.critere}</p>
                   {e.fait_deduit ? (
                     <p>
-                      Derived: {e.fait_deduit.libelle} = {e.fait_deduit.valeur}
+                      Déduit : {e.fait_deduit.libelle} = {e.fait_deduit.valeur}
                     </p>
                   ) : null}
                 </>

@@ -24,11 +24,11 @@ export function ScenarioButtons({ scenarios }: { scenarios: ScenarioMeta[] }) {
     try {
       const res = await fetch(`/api/scenario?id=${encodeURIComponent(id)}`);
       const data = await res.json();
-      if (!data.ok) throw new Error(data.erreur || "Run failed");
+      if (!data.ok) throw new Error(data.erreur || "Échec d'exécution");
       setResultat(data.resultat);
     } catch (e) {
       setResultat(null);
-      setErreur(e instanceof Error ? e.message : "Error");
+      setErreur(e instanceof Error ? e.message : "Erreur");
     } finally {
       setLoading(null);
     }
@@ -56,7 +56,7 @@ export function ScenarioButtons({ scenarios }: { scenarios: ScenarioMeta[] }) {
             disabled={loading === s.id}
             className="btn-primary mt-4 px-4 py-2 text-sm"
           >
-            {loading === s.id ? "Running…" : "Execute pack"}
+            {loading === s.id ? "Exécution…" : "Exécuter le pack"}
           </button>
           {actif === s.id && resultat ? (
             <div className="mt-5 border-t border-line pt-5">

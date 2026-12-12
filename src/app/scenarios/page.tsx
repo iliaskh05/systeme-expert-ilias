@@ -22,16 +22,16 @@ export default function ScenariosPage() {
       <main className="mx-auto max-w-6xl px-4 py-10">
         <div className="fade-up mb-8">
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue">
-            {BRAND.product} · regression packs
+            {BRAND.product} · packs de régression
           </p>
           <h1 className="mt-2 font-display text-3xl text-navy md:text-4xl">
-            Clearance labs
+            Labs de clearance
           </h1>
           <p className="mt-2 max-w-2xl text-sm text-muted">
-            Pack <strong>A</strong> stresses sparse intake (exactly two facts).
-            Pack <strong>B</strong> forces a policy collision (R1 wins on
-            priority). C and D cover unknown signals and a clean established
-            visit.
+            Le pack <strong>A</strong> teste un intake partiel (exactement deux
+            faits). Le pack <strong>B</strong> force un conflit de politiques
+            (R1 gagne sur la priorité). C et D couvrent le signal inconnu et une
+            visite déjà suivie sans blocage.
           </p>
         </div>
         <ScenarioButtons scenarios={scenarios} />

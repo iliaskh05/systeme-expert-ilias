@@ -2,9 +2,9 @@ export const BRAND = {
   org: "ApexCare Health",
   orgShort: "ApexCare",
   product: "VisitClear",
-  productLine: "Pre-Visit Clearance",
+  productLine: "Clearance pré-visite",
   city: "Boston, MA",
-  network: "ApexCare Integrated Delivery Network",
+  network: "Réseau intégré ApexCare",
   support: "1-800-555-0142",
-  portal: "Member Portal",
+  portal: "Portail membre",
 } as const;

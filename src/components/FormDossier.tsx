@@ -18,7 +18,10 @@ export function FormDossier({ faits }: { faits: FaitDef[] }) {
     [valeurs],
   );
   const progress = Math.round(((step + 1) / faits.length) * 100);
-  const clearancePreview = Math.min(100, Math.round((answered / faits.length) * 72));
+  const clearancePreview = Math.min(
+    100,
+    Math.round((answered / faits.length) * 72),
+  );
   const current = faits[step];
 
   async function runClearance() {
@@ -28,7 +31,7 @@ export function FormDossier({ faits }: { faits: FaitDef[] }) {
       if (v) faitsEnvoyes[k] = v;
     }
     if (!Object.keys(faitsEnvoyes).length) {
-      setErreur("Provide at least one intake answer to run clearance.");
+      setErreur("Indiquez au moins une réponse pour lancer la clearance.");
       return;
     }
     setLoading(true);
@@ -39,10 +42,10 @@ export function FormDossier({ faits }: { faits: FaitDef[] }) {
         body: JSON.stringify({ faits: faitsEnvoyes }),
       });
       const data = await res.json();
-      if (!data.ok) throw new Error(data.erreur || "Clearance failed");
+      if (!data.ok) throw new Error(data.erreur || "Échec de la clearance");
       setResultat(data.resultat);
     } catch (err) {
-      setErreur(err instanceof Error ? err.message : "Network error");
+      setErreur(err instanceof Error ? err.message : "Erreur réseau");
     } finally {
       setLoading(false);
     }
@@ -62,13 +65,15 @@ export function FormDossier({ faits }: { faits: FaitDef[] }) {
           <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue">
-                Guided intake · step {step + 1} of {faits.length}
+                Intake guidé · étape {step + 1} sur {faits.length}
               </p>
               <h2 className="mt-1 font-display text-2xl text-navy">
-                Visit readiness interview
+                Entretien de préparation
               </h2>
             </div>
-            <span className="chip">{answered}/{faits.length} signals captured</span>
+            <span className="chip">
+              {answered}/{faits.length} signaux capturés
+            </span>
           </div>
 
           <div className="progress-track mb-8">
@@ -109,7 +114,7 @@ export function FormDossier({ faits }: { faits: FaitDef[] }) {
                   }
                   className="accent-[var(--blue)]"
                 />
-                Prefer not to answer / unknown
+                Non renseigné / inconnu
               </label>
             </div>
           </fieldset>
@@ -121,14 +126,18 @@ export function FormDossier({ faits }: { faits: FaitDef[] }) {
               disabled={step === 0}
               onClick={() => setStep((s) => Math.max(0, s - 1))}
             >
-              Back
+              Retour
             </button>
-            <button type="submit" disabled={loading} className="btn-primary px-5 py-2.5 text-sm">
+            <button
+              type="submit"
+              disabled={loading}
+              className="btn-primary px-5 py-2.5 text-sm"
+            >
               {step < faits.length - 1
-                ? "Continue"
+                ? "Continuer"
                 : loading
-                  ? "Running clearance…"
-                  : "Run VisitClear"}
+                  ? "Clearance en cours…"
+                  : "Lancer VisitClear"}
             </button>
             <button
               type="button"
@@ -140,7 +149,7 @@ export function FormDossier({ faits }: { faits: FaitDef[] }) {
                 setStep(0);
               }}
             >
-              Reset
+              Réinitialiser
             </button>
           </div>
 
@@ -153,7 +162,7 @@ export function FormDossier({ faits }: { faits: FaitDef[] }) {
 
         <aside className="shell fade-up h-fit p-5">
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">
-            Live clearance preview
+            Aperçu live
           </p>
           <div className="mt-4 flex items-center gap-4">
             <div
@@ -164,10 +173,10 @@ export function FormDossier({ faits }: { faits: FaitDef[] }) {
               <span>{clearancePreview}%</span>
             </div>
             <div className="text-sm text-muted">
-              <p className="font-semibold text-navy">Signal coverage</p>
+              <p className="font-semibold text-navy">Couverture des signaux</p>
               <p className="mt-1">
-                Unknown answers stay unknown. VisitClear never invents missing
-                intake data.
+                Les réponses inconnues restent inconnues. VisitClear n&apos;invente
+                jamais une donnée manquante.
               </p>
             </div>
           </div>
@@ -185,7 +194,7 @@ export function FormDossier({ faits }: { faits: FaitDef[] }) {
               >
                 <span>{f.libelle}</span>
                 <span className="font-semibold">
-                  {valeurs[f.code] ? "set" : i === step ? "now" : "—"}
+                  {valeurs[f.code] ? "ok" : i === step ? "en cours" : "—"}
                 </span>
               </li>
             ))}
