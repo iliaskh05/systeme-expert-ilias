@@ -37,18 +37,15 @@ export function ScenarioButtons({ scenarios }: { scenarios: ScenarioMeta[] }) {
   return (
     <div className="space-y-4">
       {scenarios.map((s) => (
-        <section
-          key={s.id}
-          className="rounded border border-slate-200 bg-white p-4"
-        >
-          <h2 className="text-base font-semibold text-slate-900">
-            <span className="mr-2 rounded bg-slate-800 px-2 py-0.5 text-xs text-white">
+        <section key={s.id} className="panel animate-rise p-5">
+          <h2 className="font-display text-lg font-semibold text-teal">
+            <span className="mr-2 inline-flex rounded-md bg-teal px-2 py-0.5 text-xs font-bold text-white">
               {s.id}
             </span>
             {s.titre}
           </h2>
-          <p className="mt-1 text-sm text-slate-600">{s.description}</p>
-          <ul className="mt-2 list-disc pl-5 text-sm text-slate-700">
+          <p className="mt-2 text-sm text-ink/65">{s.description}</p>
+          <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-ink/80">
             {s.faitsLabels.map((l) => (
               <li key={l}>{l}</li>
             ))}
@@ -57,17 +54,17 @@ export function ScenarioButtons({ scenarios }: { scenarios: ScenarioMeta[] }) {
             type="button"
             onClick={() => lancer(s.id)}
             disabled={loading === s.id}
-            className="mt-3 rounded bg-slate-800 px-3 py-1.5 text-sm font-semibold text-white hover:bg-slate-900 disabled:opacity-60"
+            className="btn-primary mt-4 px-4 py-2 text-sm"
           >
             {loading === s.id ? "…" : "Lancer le moteur"}
           </button>
           {actif === s.id && resultat ? (
-            <div className="mt-4 border-t border-slate-100 pt-4">
+            <div className="mt-5 border-t border-line pt-5">
               <ResultatView r={resultat} />
             </div>
           ) : null}
           {actif === s.id && erreur ? (
-            <p className="mt-2 text-sm text-red-700">{erreur}</p>
+            <p className="mt-3 text-sm font-semibold text-red-700">{erreur}</p>
           ) : null}
         </section>
       ))}

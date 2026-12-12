@@ -42,21 +42,32 @@ export function FormDossier({ faits }: { faits: FaitDef[] }) {
 
   return (
     <>
-      <form
-        onSubmit={onSubmit}
-        className="space-y-5 rounded border border-slate-200 bg-white p-5"
-      >
-        {faits.map((f) => (
-          <fieldset key={f.code}>
-            <legend className="mb-2 font-medium text-slate-800">
+      <form onSubmit={onSubmit} className="panel animate-rise space-y-6 p-6">
+        <div>
+          <h2 className="font-display text-xl font-semibold text-teal">
+            Questionnaire administratif
+          </h2>
+          <p className="mt-1 text-sm text-ink/60">
+            Laissez « Non renseigné » si l&apos;information n&apos;est pas
+            connue — le moteur ne la déduira pas.
+          </p>
+        </div>
+
+        {faits.map((f, i) => (
+          <fieldset
+            key={f.code}
+            className="border-t border-line/70 pt-5 first:border-0 first:pt-0"
+            style={{ animationDelay: `${i * 40}ms` }}
+          >
+            <legend className="mb-3 font-medium text-ink">
+              <span className="mr-2 inline-flex h-6 w-6 items-center justify-center rounded-full bg-mist text-xs font-bold text-teal">
+                {i + 1}
+              </span>
               {f.question}
             </legend>
             <div className="flex flex-wrap gap-2">
               {Object.entries(f.valeurs).map(([val, lib]) => (
-                <label
-                  key={val}
-                  className="inline-flex cursor-pointer items-center gap-2 rounded border border-slate-300 px-3 py-1.5 text-sm hover:bg-slate-50"
-                >
+                <label key={val} className="choice inline-flex cursor-pointer items-center gap-2 px-3 py-2 text-sm">
                   <input
                     type="radio"
                     name={f.code}
@@ -65,34 +76,33 @@ export function FormDossier({ faits }: { faits: FaitDef[] }) {
                     onChange={() =>
                       setValeurs((s) => ({ ...s, [f.code]: val }))
                     }
+                    className="accent-[var(--teal-mid)]"
                   />
                   {lib}
                 </label>
               ))}
-              <label className="inline-flex cursor-pointer items-center gap-2 rounded border border-slate-300 bg-slate-50 px-3 py-1.5 text-sm">
+              <label className="choice inline-flex cursor-pointer items-center gap-2 bg-mist/60 px-3 py-2 text-sm text-ink/70">
                 <input
                   type="radio"
                   name={f.code}
                   value=""
                   checked={valeurs[f.code] === ""}
                   onChange={() => setValeurs((s) => ({ ...s, [f.code]: "" }))}
+                  className="accent-[var(--teal-mid)]"
                 />
                 Non renseigné
               </label>
             </div>
           </fieldset>
         ))}
-        <div className="flex gap-2">
-          <button
-            type="submit"
-            disabled={loading}
-            className="rounded bg-slate-800 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-900 disabled:opacity-60"
-          >
-            {loading ? "Inférence…" : "Lancer l'inférence"}
+
+        <div className="flex flex-wrap gap-2 pt-2">
+          <button type="submit" disabled={loading} className="btn-primary px-5 py-2.5 text-sm">
+            {loading ? "Inférence en cours…" : "Lancer l'inférence"}
           </button>
           <button
             type="button"
-            className="rounded border border-slate-300 px-4 py-2 text-sm"
+            className="btn-ghost px-4 py-2.5 text-sm"
             onClick={() => {
               setValeurs(Object.fromEntries(faits.map((f) => [f.code, ""])));
               setResultat(null);
@@ -103,12 +113,14 @@ export function FormDossier({ faits }: { faits: FaitDef[] }) {
           </button>
         </div>
         {erreur ? (
-          <p className="text-sm font-semibold text-red-700">{erreur}</p>
+          <p className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm font-semibold text-red-800">
+            {erreur}
+          </p>
         ) : null}
       </form>
 
       {resultat ? (
-        <div className="mt-6 rounded border border-slate-200 bg-white p-5">
+        <div className="panel mt-6 animate-rise p-6">
           <ResultatView r={resultat} />
         </div>
       ) : null}

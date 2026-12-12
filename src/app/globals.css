@@ -1,12 +1,118 @@
 @import "tailwindcss";
 
-body {
-  font-family: Georgia, "Times New Roman", Times, serif;
+:root {
+  --ink: #14232b;
+  --teal: #0c4a4e;
+  --teal-deep: #08383b;
+  --teal-mid: #1a6b6f;
+  --seafoam: #5b9a8b;
+  --mist: #eef5f4;
+  --paper: #f4f8f7;
+  --line: #c5d5d4;
+  --amber: #c45c26;
+  --white: #ffffff;
 }
 
-button,
-input,
-nav,
-a {
-  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+@theme inline {
+  --color-ink: var(--ink);
+  --color-teal: var(--teal);
+  --color-teal-deep: var(--teal-deep);
+  --color-teal-mid: var(--teal-mid);
+  --color-seafoam: var(--seafoam);
+  --color-mist: var(--mist);
+  --color-paper: var(--paper);
+  --color-line: var(--line);
+  --color-amber-brand: var(--amber);
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+}
+
+body {
+  font-family: var(--font-sans), "Segoe UI", system-ui, sans-serif;
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(ellipse 90% 55% at 10% -10%, rgba(26, 107, 111, 0.14), transparent 55%),
+    radial-gradient(ellipse 70% 45% at 100% 0%, rgba(91, 154, 139, 0.12), transparent 50%),
+    linear-gradient(180deg, #f7fbfa 0%, var(--paper) 40%, #eef3f2 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+h1,
+h2,
+.font-display {
+  font-family: var(--font-display), Georgia, "Times New Roman", serif;
+}
+
+::selection {
+  background: rgba(26, 107, 111, 0.22);
+}
+
+.panel {
+  background: color-mix(in srgb, var(--white) 92%, transparent);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.7) inset, 0 12px 40px rgba(12, 74, 78, 0.06);
+  backdrop-filter: blur(8px);
+}
+
+.btn-primary {
+  background: linear-gradient(180deg, var(--teal-mid), var(--teal));
+  color: #fff;
+  border-radius: 10px;
+  font-weight: 600;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+  box-shadow: 0 6px 16px rgba(12, 74, 78, 0.22);
+}
+
+.btn-primary:hover:not(:disabled) {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.btn-ghost {
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 10px;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-ghost:hover {
+  background: var(--mist);
+  border-color: var(--seafoam);
+}
+
+.choice {
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 10px;
+  transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.choice:has(input:checked) {
+  border-color: var(--teal-mid);
+  background: #e7f3f2;
+  box-shadow: 0 0 0 3px rgba(26, 107, 111, 0.12);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-rise {
+  animation: rise 0.45s ease both;
 }

@@ -1,72 +1,134 @@
 import { SiteHeader } from "@/components/SiteHeader";
+import Link from "next/link";
 
 export default function RapportPage() {
   return (
     <>
       <SiteHeader page="/rapport" />
-      <main className="mx-auto max-w-3xl px-4 py-8 prose prose-slate">
-        <div className="mb-10 text-center">
-          <p className="text-sm text-slate-500">Techniques d&apos;IA</p>
-          <h1 className="text-2xl font-bold">
-            Système expert en santé :
-            <br />
-            préparation administrative d&apos;un rendez-vous
-          </h1>
-          <p className="mt-2">
-            Réalisé par <strong>Ilias Kharbouch</strong>
+      <main className="mx-auto max-w-5xl px-4 py-10">
+        <section className="animate-rise panel overflow-hidden">
+          <div className="bg-gradient-to-br from-teal-deep via-teal to-teal-mid px-6 py-10 text-white md:px-10">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/70">
+              Techniques d&apos;IA · livrable
+            </p>
+            <h1 className="mt-2 font-display text-3xl font-semibold leading-tight md:text-4xl">
+              Rapport du système expert
+            </h1>
+            <p className="mt-3 max-w-2xl text-sm text-white/85 md:text-base">
+              Document complet : consignes du cours, guide utilisateur et
+              document technique. Téléchargeable en HTML, imprimable en PDF.
+            </p>
+            <p className="mt-4 text-sm">
+              Réalisé par <strong>Ilias Kharbouch</strong> — Clinique Nord Santé
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a
+                href="/rapport.html"
+                download="rapport-systeme-expert-ilias-kharbouch.html"
+                className="inline-flex items-center rounded-lg bg-white px-4 py-2.5 text-sm font-semibold text-teal shadow-lg shadow-black/10 transition hover:bg-mist"
+              >
+                Télécharger le rapport HTML
+              </a>
+              <a
+                href="/rapport.html"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center rounded-lg border border-white/40 px-4 py-2.5 text-sm font-semibold text-white hover:bg-white/10"
+              >
+                Ouvrir / imprimer en PDF
+              </a>
+              <Link
+                href="https://github.com/iliaskh05/systeme-expert-ilias"
+                target="_blank"
+                className="inline-flex items-center rounded-lg border border-white/40 px-4 py-2.5 text-sm font-semibold text-white hover:bg-white/10"
+              >
+                README sur GitHub
+              </Link>
+            </div>
+          </div>
+
+          <div className="grid gap-4 p-6 md:grid-cols-3 md:p-8">
+            {[
+              {
+                t: "1. Livrable consignes",
+                d: "Rôle, 4 faits, 3 règles, simulation à 2 faits, cas de conflit R1/R2.",
+              },
+              {
+                t: "2. Guide utilisateur",
+                d: "Pages, parcours de vérification, démo cours, lecture des verdicts.",
+              },
+              {
+                t: "3. Document technique",
+                d: "Chaînage avant, architecture Next.js, tables Supabase, déploiement Vercel.",
+              },
+            ].map((b) => (
+              <article
+                key={b.t}
+                className="rounded-xl border border-line bg-mist/50 p-4"
+              >
+                <h2 className="font-display text-base font-semibold text-teal">
+                  {b.t}
+                </h2>
+                <p className="mt-2 text-sm text-ink/65">{b.d}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="animate-rise mt-8 panel p-6 md:p-8">
+          <h2 className="font-display text-2xl font-semibold text-teal">
+            Aperçu du contenu
+          </h2>
+          <div className="mt-5 space-y-5 text-sm leading-relaxed text-ink/75">
+            <div>
+              <h3 className="font-semibold text-ink">Rôle</h3>
+              <p className="mt-1">
+                Assistant administratif d&apos;une clinique fictive. Indique les
+                éléments admin. à vérifier avant un RDV. Aucun avis médical ;
+                inconnu ≠ faux.
+              </p>
+            </div>
+            <div>
+              <h3 className="font-semibold text-ink">4 faits · 3 règles</h3>
+              <ul className="mt-1 list-disc space-y-1 pl-5">
+                <li>
+                  <code className="rounded bg-mist px-1">type_rdv</code>,{" "}
+                  <code className="rounded bg-mist px-1">nature_rdv</code>,{" "}
+                  <code className="rounded bg-mist px-1">documents_fournis</code>
+                  ,{" "}
+                  <code className="rounded bg-mist px-1">confirmation_recue</code>
+                </li>
+                <li>R1 confirmation · R2 documents 1ʳᵉ consultation · R3 accueil (chaînage)</li>
+              </ul>
+            </div>
+            <div>
+              <h3 className="font-semibold text-ink">Simulations</h3>
+              <p className="mt-1">
+                A : nature=premiere + documents=non → R2 puis R3. B : conflit R1
+                et R2 → R1 d&apos;abord (priorité).
+              </p>
+            </div>
+            <div>
+              <h3 className="font-semibold text-ink">Stack</h3>
+              <p className="mt-1">
+                Next.js App Router, moteur TypeScript, API{" "}
+                <code className="rounded bg-mist px-1">/api/inferer</code>,
+                persistance Supabase (
+                <code className="rounded bg-mist px-1">consultations</code>,{" "}
+                <code className="rounded bg-mist px-1">faits_consultation</code>
+                ,{" "}
+                <code className="rounded bg-mist px-1">trace_inference</code>),
+                hébergement Vercel.
+              </p>
+            </div>
+          </div>
+
+          <p className="mt-6 rounded-lg border border-line bg-mist/60 px-4 py-3 text-sm text-ink/65">
+            Le fichier <strong>README.md</strong> du dépôt couvre
+            l&apos;installation. Le devoir « rapport + guides » est le fichier{" "}
+            <strong>rapport.html</strong> à télécharger ci-dessus.
           </p>
-          <p className="text-sm text-slate-500">
-            Next.js · Supabase · déploiement Vercel
-          </p>
-        </div>
-
-        <h2 className="text-xl font-semibold">1. Livrable (consignes)</h2>
-        <h3 className="font-semibold">Rôle</h3>
-        <p>
-          Assistant administratif d&apos;une clinique fictive. Indique les
-          éléments admin. à vérifier. Aucun avis médical.
-        </p>
-        <h3 className="font-semibold">4 faits</h3>
-        <ul className="list-disc pl-5 text-sm">
-          <li>type_rdv</li>
-          <li>nature_rdv</li>
-          <li>documents_fournis</li>
-          <li>confirmation_recue</li>
-        </ul>
-        <h3 className="font-semibold">3 règles</h3>
-        <ul className="list-disc pl-5 text-sm">
-          <li>R1 : confirmation = non → démarche confirmation</li>
-          <li>
-            R2 : première + documents non → documents à apporter
-          </li>
-          <li>R3 : documents déduits → passage à l&apos;accueil (chaînage)</li>
-        </ul>
-        <h3 className="font-semibold">Simulation (2 faits)</h3>
-        <p className="text-sm">
-          nature=premiere, documents=non → R2 puis R3. R1 non évaluée.
-        </p>
-        <h3 className="font-semibold">Cas de test (conflit)</h3>
-        <p className="text-sm">
-          R1 et R2 applicables → R1 traitée en premier (priorité 1).
-        </p>
-
-        <h2 className="mt-8 text-xl font-semibold">2. Guide utilisateur</h2>
-        <ol className="list-decimal pl-5 text-sm">
-          <li>Ouvrir la page d&apos;accueil</li>
-          <li>Répondre aux questions</li>
-          <li>Lancer l&apos;inférence et lire la trace</li>
-          <li>Pour la démo cours : page Simulation, scénarios A et B</li>
-        </ol>
-
-        <h2 className="mt-8 text-xl font-semibold">3. Document technique</h2>
-        <p className="text-sm">
-          Chaînage avant en TypeScript (<code>src/lib/moteur.ts</code>). Les
-          règles sont dans <code>connaissances.ts</code>. L&apos;API{" "}
-          <code>/api/inferer</code> exécute le moteur et enregistre la
-          consultation dans Supabase (tables consultations, faits_consultation,
-          trace_inference) si les variables d&apos;environnement sont
-          présentes. Front Next.js App Router, hébergement Vercel.
-        </p>
+        </section>
       </main>
     </>
   );
