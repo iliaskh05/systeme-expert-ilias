@@ -1,6 +1,5 @@
 import { ScenarioButtons } from "@/components/ScenarioButtons";
 import { SiteHeader } from "@/components/SiteHeader";
-import { BRAND } from "@/lib/brand";
 import { FAITS, SCENARIOS } from "@/lib/connaissances";
 
 export default function ScenariosPage() {
@@ -21,17 +20,13 @@ export default function ScenariosPage() {
       <SiteHeader page="/scenarios" />
       <main className="mx-auto max-w-6xl px-4 py-10">
         <div className="fade-up mb-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue">
-            {BRAND.product} · packs de régression
-          </p>
-          <h1 className="mt-2 font-display text-3xl text-navy md:text-4xl">
-            Labs de clearance
+          <h1 className="font-display text-3xl text-navy md:text-4xl">
+            Simulation et cas de test
           </h1>
           <p className="mt-2 max-w-2xl text-sm text-muted">
-            Le pack <strong>A</strong> teste un intake partiel (exactement deux
-            faits). Le pack <strong>B</strong> force un conflit de politiques
-            (R1 gagne sur la priorité). C et D couvrent le signal inconnu et une
-            visite déjà suivie sans blocage.
+            <strong>A</strong> = deux faits initiaux (R2 puis R3).{" "}
+            <strong>B</strong> = conflit R1/R2 (R1 prioritaire). C et D
+            complètent la couverture.
           </p>
         </div>
         <ScenarioButtons scenarios={scenarios} />

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>VisitClear Ops Brief — ApexCare Health — Ilias Kharbouch</title>
+  <title>Rapport — VisitClear — Ilias Kharbouch</title>
   <style>
     :root {
       --navy: #0a1628;
@@ -69,98 +69,97 @@
 <body>
 
 <div class="toolbar">
-  <span style="font-size:10.5pt;color:#5b6b82;">ApexCare Health · VisitClear — rapport</span>
+  <span style="font-size:10.5pt;color:#5b6b82;">VisitClear — rapport · Ilias Kharbouch</span>
   <div style="display:flex;gap:8px;flex-wrap:wrap;">
     <button type="button" onclick="window.print()">Imprimer / PDF</button>
-    <a class="btn secondary" href="/rapport.html" download="apexcare-visitclear-rapport.html">Télécharger HTML</a>
+    <a class="btn secondary" href="/rapport.html" download="rapport-visitclear-ilias-kharbouch.html">Télécharger HTML</a>
   </div>
 </div>
 
 <div class="cover">
-  <p>Réseau intégré ApexCare — Boston, MA</p>
-  <h1>VisitClear<br>Clearance administrative pré-visite</h1>
-  <p><strong>Rapport</strong> — guide membre &amp; notes techniques</p>
-  <p>Auteur : <strong>Ilias Kharbouch</strong></p>
-  <p>Stack : Next.js · TypeScript · Supabase · Vercel</p>
-  <span class="badge">Moteur de politiques à chaînage avant · administratif uniquement</span>
+  <p>Techniques d’IA — Digital &amp; IA appliquée à la santé</p>
+  <h1>Système expert en santé :<br>préparation administrative d’un rendez-vous</h1>
+  <p><strong>Rapport de projet</strong> — guide utilisateur &amp; document technique</p>
+  <p>Réalisé par : <strong>Ilias Kharbouch</strong></p>
+  <p>Application : VisitClear · Next.js · Supabase · Vercel</p>
+  <span class="badge">Faits + règles SI… ALORS · chaînage avant</span>
 </div>
 
 <h2>Sommaire</h2>
 <ol class="toc">
-  <li><a href="#livrable">Modèle de clearance (consignes)</a></li>
-  <li><a href="#guide-user">Guide utilisateur / membre</a></li>
-  <li><a href="#guide-tech">Notes techniques</a></li>
-  <li><a href="#install">Installation &amp; déploiement</a></li>
-  <li><a href="#readme">README</a></li>
+  <li><a href="#livrable">Livrable demandé (consignes)</a></li>
+  <li><a href="#guide-user">Guide utilisateur</a></li>
+  <li><a href="#guide-tech">Document technique</a></li>
+  <li><a href="#install">Installation et déploiement</a></li>
+  <li><a href="#readme">Lien avec le README</a></li>
 </ol>
 
-<h2 id="livrable">1. Modèle de clearance (consignes)</h2>
+<h2 id="livrable">1. Livrable demandé par les consignes</h2>
 
-<h3>1.1 Rôle</h3>
+<h3>1.1 Rôle du système</h3>
 <p>
-  <strong>VisitClear</strong> est le module de clearance administrative pré-visite d’
-  <strong>ApexCare Health</strong> (réseau intégré, Boston). Il indique au membre les
-  étapes opérationnelles à finaliser avant l’arrivée sur le campus :
-  confirmation du rendez-vous, dossier d’inscription, passage au Welcome Desk.
+  Le système est un <strong>assistant administratif</strong> pour préparer un
+  rendez-vous. Il indique les éléments administratifs à vérifier : confirmation
+  du RDV, documents à apporter, passage à l’accueil.
 </p>
 <div class="box">
-  <strong>Périmètre.</strong> Guidance administrative uniquement. Aucun conseil clinique,
-  diagnostic ou traitement. Une information non fournie reste inconnue (jamais inventée).
+  <strong>Limite.</strong> Aucun avis médical. Une information non fournie reste
+  inconnue (jamais inventée).
 </div>
 
-<h3>1.2 Quatre faits (signaux d’intake)</h3>
+<h3>1.2 Liste des faits (4 faits)</h3>
 <table>
-  <thead><tr><th>Code</th><th>Signal</th><th>Valeurs</th></tr></thead>
+  <thead><tr><th>Code</th><th>Fait</th><th>Valeurs</th></tr></thead>
   <tbody>
-    <tr><td><code>type_rdv</code></td><td>Modalité de visite</td><td>consultation · teleconsultation · examen</td></tr>
-    <tr><td><code>nature_rdv</code></td><td>Statut du patient</td><td>premiere (nouveau) · suivi (déjà suivi)</td></tr>
-    <tr><td><code>documents_fournis</code></td><td>Dossier d’inscription en fichier</td><td>oui · non</td></tr>
-    <tr><td><code>confirmation_recue</code></td><td>Confirmation du rendez-vous</td><td>oui · non</td></tr>
+    <tr><td><code>type_rdv</code></td><td>Type de rendez-vous</td><td>consultation · teleconsultation · examen</td></tr>
+    <tr><td><code>nature_rdv</code></td><td>Première consultation ou suivi</td><td>premiere · suivi</td></tr>
+    <tr><td><code>documents_fournis</code></td><td>Documents déjà fournis</td><td>oui · non</td></tr>
+    <tr><td><code>confirmation_recue</code></td><td>Confirmation du rendez-vous reçue</td><td>oui · non</td></tr>
   </tbody>
 </table>
 
-<h3>1.3 Trois politiques SI… ALORS</h3>
+<h3>1.3 Les trois règles (SI … ALORS)</h3>
 <table>
-  <thead><tr><th>Politique</th><th>Priorité</th><th>SI</th><th>ALORS</th></tr></thead>
+  <thead><tr><th>Règle</th><th>Priorité</th><th>SI</th><th>ALORS</th></tr></thead>
   <tbody>
     <tr>
-      <td><strong>R1</strong> Rendez-vous non confirmé</td>
+      <td><strong>R1</strong></td>
       <td>1</td>
       <td><code>confirmation_recue = non</code></td>
-      <td><code>demarche_confirmation = requise</code><br>Appeler la planification avant de se déplacer.<br><em>AC-OPS-CONF-01</em></td>
+      <td><code>demarche_confirmation = requise</code><br>Confirmer auprès du secrétariat.<br><em>PF-01</em></td>
     </tr>
     <tr>
-      <td><strong>R2</strong> Dossier nouveau patient incomplet</td>
+      <td><strong>R2</strong></td>
       <td>2</td>
       <td><code>nature_rdv = premiere</code> ET <code>documents_fournis = non</code></td>
-      <td><code>documents_a_apporter = pieces_premiere_consultation</code><br>Pièce d’identité, carte d’assurance, dossier d’inscription.<br><em>AC-REG-NP-02</em></td>
+      <td><code>documents_a_apporter = pieces_premiere_consultation</code><br>Pièce d’identité, carte d’assurance, formulaire.<br><em>PF-02</em></td>
     </tr>
     <tr>
-      <td><strong>R3</strong> Passage à l’accueil</td>
+      <td><strong>R3</strong></td>
       <td>3</td>
       <td><code>documents_a_apporter = pieces_premiere_consultation</code><br>(déduit par R2)</td>
-      <td><code>accueil_ouverture_dossier = a_prevoir</code><br>Arriver 20 min en avance au Welcome Desk A.<br><em>AC-FRD-CHK-03</em></td>
+      <td><code>accueil_ouverture_dossier = a_prevoir</code><br>Passer à l’accueil, ~20 min en avance.<br><em>PF-03</em></td>
     </tr>
   </tbody>
 </table>
-<p>R3 dépend d’un fait déduit par R2 — chaînage avant classique.</p>
+<p>R3 dépend d’un fait déduit par R2 : c’est le chaînage avant.</p>
 
-<h3>1.4 Simulation — exactement deux faits</h3>
+<h3>1.4 Simulation (exactement 2 faits)</h3>
 <ul>
   <li><code>nature_rdv = premiere</code></li>
   <li><code>documents_fournis = non</code></li>
 </ul>
 <table>
-  <thead><tr><th>Cycle</th><th>Applicables</th><th>Déclenchée</th><th>Déduit</th></tr></thead>
+  <thead><tr><th>Cycle</th><th>Applicables</th><th>Traitée</th><th>Déduit</th></tr></thead>
   <tbody>
     <tr><td>1</td><td>R2</td><td>R2</td><td>documents_a_apporter = pieces_premiere_consultation</td></tr>
     <tr><td>2</td><td>R3</td><td>R3</td><td>accueil_ouverture_dossier = a_prevoir</td></tr>
     <tr><td>3</td><td>aucune</td><td>arrêt</td><td>—</td></tr>
   </tbody>
 </table>
-<p>R1 n’est pas forcée : la confirmation n’a pas été fournie. Pack lab <strong>A</strong> dans l’application.</p>
+<p>R1 n’est pas forcée : la confirmation n’a pas été fournie. Page Simulation → scénario A.</p>
 
-<h3>1.5 Cas de conflit — deux règles applicables</h3>
+<h3>1.5 Cas de test (deux règles applicables)</h3>
 <ul>
   <li>type_rdv = consultation</li>
   <li>nature_rdv = premiere</li>
@@ -168,63 +167,68 @@
   <li>confirmation_recue = non</li>
 </ul>
 <table>
-  <thead><tr><th>Cycle</th><th>Ensemble de conflit</th><th>Déclenchée</th><th>Pourquoi</th></tr></thead>
+  <thead><tr><th>Cycle</th><th>Ensemble de conflit</th><th>Traitée</th><th>Pourquoi</th></tr></thead>
   <tbody>
     <tr><td>1</td><td>R1, R2</td><td><strong>R1</strong></td><td>priorité 1 plus forte que 2</td></tr>
-    <tr><td>2</td><td>R2</td><td>R2</td><td>seule restante (R1 en réfraction)</td></tr>
-    <tr><td>3</td><td>R3</td><td>R3</td><td>rendue possible par la déduction de R2</td></tr>
+    <tr><td>2</td><td>R2</td><td>R2</td><td>seule restante (réfraction de R1)</td></tr>
+    <tr><td>3</td><td>R3</td><td>R3</td><td>fait déduit par R2</td></tr>
     <tr><td>4</td><td>aucune</td><td>arrêt</td><td>point fixe</td></tr>
   </tbody>
 </table>
-<p class="note">Pack lab <strong>B</strong> dans Labs de clearance. Les packs C (inconnu) et D (visite déjà suivie sans blocage) complètent la couverture.</p>
+<p class="note">Scénario B dans l’application. C (info absente) et D (aucun blocage) complètent la démo.</p>
 
-<h2 id="guide-user">2. Guide utilisateur / membre</h2>
+<h2 id="guide-user">2. Guide utilisateur</h2>
 
-<h3>2.1 Parcours principal</h3>
-<ol>
-  <li>Ouvrir <strong>Préparer ma visite</strong>.</li>
-  <li>Répondre à l’intake guidé (un signal par étape). « Non renseigné » est autorisé.</li>
-  <li>Lancer <strong>VisitClear</strong>.</li>
-  <li>Lire le parcours d’actions, la mémoire de travail et l’audit d’inférence.</li>
-</ol>
+<h3>2.1 À quoi sert l’application ?</h3>
+<p>
+  On répond à des questions administratives. Le système indique les démarches
+  avant le rendez-vous et montre la <strong>trace d’inférence</strong>.
+</p>
 
-<h3>2.2 Pages</h3>
+<h3>2.2 Les pages</h3>
 <table>
-  <thead><tr><th>Route</th><th>Rôle</th></tr></thead>
+  <thead><tr><th>Page</th><th>Rôle</th></tr></thead>
   <tbody>
-    <tr><td><code>/</code></td><td>Intake guidé + résultat de clearance</td></tr>
-    <tr><td><code>/base</code></td><td>Bibliothèque de politiques (faits + SI…ALORS)</td></tr>
-    <tr><td><code>/scenarios</code></td><td>Labs de clearance A–D</td></tr>
-    <tr><td><code>/rapport</code></td><td>Ce rapport + téléchargement</td></tr>
+    <tr><td><strong>Préparer ma visite</strong> (<code>/</code>)</td><td>Questionnaire + inférence + trace</td></tr>
+    <tr><td><strong>Base de connaissances</strong> (<code>/base</code>)</td><td>Faits et règles</td></tr>
+    <tr><td><strong>Simulation</strong> (<code>/scenarios</code>)</td><td>Scénarios A–D</td></tr>
+    <tr><td><strong>Rapport</strong> (<code>/rapport</code>)</td><td>Ce document (aperçu à droite + téléchargement)</td></tr>
   </tbody>
 </table>
 
-<h3>2.3 Verdicts</h3>
-<ul>
-  <li><strong>Clearance bloquée</strong> — actions obligatoires déduites.</li>
-  <li><strong>Clearance incomplète</strong> — politiques en attente de signaux manquants.</li>
-  <li><strong>Autorisé à poursuivre</strong> — aucun blocage avec le jeu de politiques actuel.</li>
-</ul>
+<h3>2.3 Parcours</h3>
+<ol>
+  <li>Ouvrir la page d’accueil.</li>
+  <li>Répondre aux questions (ou laisser « Non renseigné »).</li>
+  <li>Lancer l’inférence.</li>
+  <li>Lire le verdict, les démarches et la trace.</li>
+</ol>
 
-<h2 id="guide-tech">3. Notes techniques</h2>
+<h3>2.4 Démo cours</h3>
+<ol>
+  <li>Page Simulation → scénario <strong>A</strong> (2 faits).</li>
+  <li>Scénario <strong>B</strong> (conflit, R1 d’abord).</li>
+</ol>
+
+<h2 id="guide-tech">3. Document technique</h2>
 
 <h3>3.1 Moteur</h3>
 <p>
-  Chaînage avant dans <code>src/lib/moteur.ts</code> : filtrage → résolution de conflit
-  (priorité, spécificité, id) → déclenchement → réfraction → point fixe.
-  Inconnu ≠ faux.
+  Système expert symbolique. Chaînage avant dans <code>src/lib/moteur.ts</code> :
+  filtrage → résolution de conflit (priorité, spécificité, id) → déclenchement →
+  réfraction → point fixe. Inconnu ≠ faux.
 </p>
 
-<h3>3.2 Architecture</h3>
+<h3>3.2 Fichiers</h3>
 <table>
   <thead><tr><th>Fichier</th><th>Rôle</th></tr></thead>
   <tbody>
-    <tr><td><code>src/lib/connaissances.ts</code></td><td>Faits, politiques, packs lab</td></tr>
-    <tr><td><code>src/lib/moteur.ts</code></td><td>Moteur à chaînage avant</td></tr>
-    <tr><td><code>src/lib/persist.ts</code></td><td>Écriture d’audit Supabase</td></tr>
-    <tr><td><code>src/app/api/inferer</code></td><td>POST clearance</td></tr>
-    <tr><td><code>src/app/api/scenario</code></td><td>GET pack lab</td></tr>
-    <tr><td><code>public/rapport.html</code></td><td>Ce document</td></tr>
+    <tr><td><code>src/lib/connaissances.ts</code></td><td>Faits, règles, scénarios</td></tr>
+    <tr><td><code>src/lib/moteur.ts</code></td><td>Moteur</td></tr>
+    <tr><td><code>src/lib/persist.ts</code></td><td>Persistance Supabase</td></tr>
+    <tr><td><code>src/app/api/inferer</code></td><td>API inférence</td></tr>
+    <tr><td><code>src/app/api/scenario</code></td><td>API scénario</td></tr>
+    <tr><td><code>public/rapport.html</code></td><td>Ce rapport</td></tr>
   </tbody>
 </table>
 
@@ -236,28 +240,28 @@
 </ul>
 <p>Schéma : <code>supabase/migrations/001_systeme_expert.sql</code>.</p>
 
-<h3>3.4 Différenciation produit</h3>
-<p>
-  VisitClear est pensé comme un module de portail membre d’un grand réseau US
-  (wizard d’intake, score de couverture, pathway temporel, audit d’inférence),
-  distinct d’une interface « secrétariat clinique » classique.
-</p>
+<h3>3.4 Stack</h3>
+<ul>
+  <li>Next.js (App Router) + TypeScript</li>
+  <li>Supabase (Postgres)</li>
+  <li>Vercel</li>
+</ul>
 
-<h2 id="install">4. Installation &amp; déploiement</h2>
+<h2 id="install">4. Installation et déploiement</h2>
 <pre>npm install
 cp .env.example .env.local
 npm run dev</pre>
-<p>Env: <code>NEXT_PUBLIC_SUPABASE_URL</code>, <code>NEXT_PUBLIC_SUPABASE_ANON_KEY</code>, <code>SUPABASE_SERVICE_ROLE_KEY</code>.</p>
+<p>Variables : <code>NEXT_PUBLIC_SUPABASE_URL</code>, <code>NEXT_PUBLIC_SUPABASE_ANON_KEY</code>, <code>SUPABASE_SERVICE_ROLE_KEY</code>.</p>
 <pre>vercel --prod</pre>
-<p>Production: <code>https://systeme-expert-ilias.vercel.app</code></p>
+<p>Site : <code>https://systeme-expert-ilias.vercel.app</code></p>
 
-<h2 id="readme">5. README</h2>
+<h2 id="readme">5. Lien avec le README</h2>
 <p>
-  <code>README.md</code> couvre l’installation. Ce fichier HTML est le rapport
-  (modèle + guides). Imprimer → Enregistrer en PDF pour la remise.
+  Le <code>README.md</code> est la fiche d’installation. Le devoir « rapport +
+  guides » correspond à <strong>ce fichier HTML</strong>. Imprimer → Enregistrer en PDF.
 </p>
 
-<p class="fin">— Fin du rapport — Ilias Kharbouch — ApexCare Health / VisitClear —</p>
+<p class="fin">— Fin du rapport — Ilias Kharbouch —</p>
 
 </body>
 </html>

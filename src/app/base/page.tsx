@@ -11,10 +11,10 @@ export default function BasePage() {
       <main className="mx-auto max-w-6xl space-y-6 px-4 py-10">
         <div className="fade-up">
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue">
-            {BRAND.product} · couche de connaissances
+            {BRAND.product}
           </p>
           <h1 className="mt-2 font-display text-3xl text-navy md:text-4xl">
-            Bibliothèque de politiques
+            Base de connaissances
           </h1>
           <p className="mt-2 text-sm text-muted">
             Persistance :{" "}
@@ -22,32 +22,29 @@ export default function BasePage() {
               <span className="font-semibold text-ok">connectée</span>
             ) : (
               <span className="font-semibold text-warn">
-                mode hors ligne (le moteur tourne quand même)
+                hors ligne (le moteur tourne quand même)
               </span>
             )}
           </p>
         </div>
 
         <section className="shell fade-up p-6">
-          <h2 className="font-display text-2xl text-navy">Rôle du système</h2>
+          <h2 className="font-display text-2xl text-navy">Rôle</h2>
           <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted">
-            {BRAND.product} est le module de clearance administrative pré-visite
-            d&apos;{BRAND.org}. Il indique au membre les étapes opérationnelles
-            à finaliser avant l&apos;arrivée. Il ne fournit aucun conseil
-            clinique.
+            Assistant administratif pour la préparation d&apos;un rendez-vous.
+            Indique les éléments à vérifier (confirmation, documents, passage à
+            l&apos;accueil). Aucun conseil clinique.
           </p>
         </section>
 
         <section className="shell fade-up p-6">
-          <h2 className="mb-4 font-display text-2xl text-navy">
-            Signaux d&apos;intake (4)
-          </h2>
+          <h2 className="mb-4 font-display text-2xl text-navy">4 faits</h2>
           <div className="overflow-x-auto rounded-2xl border border-line">
             <table className="w-full border-collapse text-sm">
               <thead>
                 <tr className="bg-navy text-left text-white">
                   <th className="px-3 py-2">Code</th>
-                  <th className="px-3 py-2">Signal</th>
+                  <th className="px-3 py-2">Fait</th>
                   <th className="px-3 py-2">Valeurs</th>
                 </tr>
               </thead>
@@ -68,7 +65,7 @@ export default function BasePage() {
 
         <section className="shell fade-up p-6">
           <h2 className="mb-4 font-display text-2xl text-navy">
-            Politiques de clearance (SI… ALORS)
+            3 règles SI… ALORS
           </h2>
           <div className="space-y-3">
             {REGLES.map((r) => (
@@ -83,7 +80,7 @@ export default function BasePage() {
                   {r.nom}{" "}
                   <span className="text-xs font-normal text-muted">
                     priorité {r.priorite} ·{" "}
-                    {r.gravite === "bloquant" ? "obligatoire" : "conseil"}
+                    {r.gravite === "bloquant" ? "bloquant" : "conseil"}
                   </span>
                 </p>
                 <p className="mt-2 text-sm">

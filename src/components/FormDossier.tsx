@@ -31,7 +31,7 @@ export function FormDossier({ faits }: { faits: FaitDef[] }) {
       if (v) faitsEnvoyes[k] = v;
     }
     if (!Object.keys(faitsEnvoyes).length) {
-      setErreur("Indiquez au moins une réponse pour lancer la clearance.");
+      setErreur("Choisissez au moins une réponse.");
       return;
     }
     setLoading(true);
@@ -42,7 +42,7 @@ export function FormDossier({ faits }: { faits: FaitDef[] }) {
         body: JSON.stringify({ faits: faitsEnvoyes }),
       });
       const data = await res.json();
-      if (!data.ok) throw new Error(data.erreur || "Échec de la clearance");
+      if (!data.ok) throw new Error(data.erreur || "Erreur");
       setResultat(data.resultat);
     } catch (err) {
       setErreur(err instanceof Error ? err.message : "Erreur réseau");
@@ -65,14 +65,14 @@ export function FormDossier({ faits }: { faits: FaitDef[] }) {
           <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue">
-                Intake guidé · étape {step + 1} sur {faits.length}
+                Étape {step + 1} sur {faits.length}
               </p>
               <h2 className="mt-1 font-display text-2xl text-navy">
-                Entretien de préparation
+                Questionnaire administratif
               </h2>
             </div>
             <span className="chip">
-              {answered}/{faits.length} signaux capturés
+              {answered}/{faits.length} réponses
             </span>
           </div>
 
@@ -136,8 +136,8 @@ export function FormDossier({ faits }: { faits: FaitDef[] }) {
               {step < faits.length - 1
                 ? "Continuer"
                 : loading
-                  ? "Clearance en cours…"
-                  : "Lancer VisitClear"}
+                  ? "Inférence…"
+                  : "Lancer l'inférence"}
             </button>
             <button
               type="button"
@@ -149,7 +149,7 @@ export function FormDossier({ faits }: { faits: FaitDef[] }) {
                 setStep(0);
               }}
             >
-              Réinitialiser
+              Effacer
             </button>
           </div>
 
@@ -162,7 +162,7 @@ export function FormDossier({ faits }: { faits: FaitDef[] }) {
 
         <aside className="shell fade-up h-fit p-5">
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">
-            Aperçu live
+            Progression
           </p>
           <div className="mt-4 flex items-center gap-4">
             <div
@@ -173,10 +173,10 @@ export function FormDossier({ faits }: { faits: FaitDef[] }) {
               <span>{clearancePreview}%</span>
             </div>
             <div className="text-sm text-muted">
-              <p className="font-semibold text-navy">Couverture des signaux</p>
+              <p className="font-semibold text-navy">Réponses fournies</p>
               <p className="mt-1">
-                Les réponses inconnues restent inconnues. VisitClear n&apos;invente
-                jamais une donnée manquante.
+                Une information non renseignée reste inconnue — le moteur ne
+                l&apos;invente pas.
               </p>
             </div>
           </div>

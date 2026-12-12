@@ -110,8 +110,8 @@ export function executerInference(
         fait_deduit: null,
         explication:
           ordre.length === 0
-            ? `Cycle ${cycle} : aucune politique applicable. Arrêt.`
-            : `Cycle ${cycle} : plus aucune politique applicable (point fixe). Arrêt.`,
+            ? `Cycle ${cycle} : aucune règle applicable. Arrêt.`
+            : `Cycle ${cycle} : plus aucune règle applicable (point fixe). Arrêt.`,
       });
       break;
     }
@@ -123,7 +123,7 @@ export function executerInference(
         a.id - b.id,
     );
     const choisie = conflit[0];
-    let critere = "Une seule politique applicable — aucun conflit.";
+    let critere = "Une seule règle applicable — aucun conflit.";
     if (conflit.length > 1) {
       const a = conflit[0];
       const b = conflit[1];

@@ -1,59 +1,59 @@
 import type { FaitDef, Regle } from "./types";
 
-/** Signaux d'intake du moteur VisitClear */
+/** 4 faits (consignes) */
 export const FAITS: FaitDef[] = [
   {
     code: "type_rdv",
-    libelle: "Modalité de visite",
-    question: "Comment se déroulera votre visite ?",
+    libelle: "Type de rendez-vous",
+    question: "Quel est le type de votre rendez-vous ?",
     valeurs: {
-      consultation: "Consultation sur site",
-      teleconsultation: "Visite vidéo",
-      examen: "Examen / imagerie",
+      consultation: "Consultation en clinique",
+      teleconsultation: "Téléconsultation",
+      examen: "Examen en clinique",
     },
     ordre: 1,
   },
   {
     code: "nature_rdv",
-    libelle: "Statut du patient",
-    question: "S'agit-il d'une première visite ou d'un suivi ?",
+    libelle: "Première consultation ou suivi",
+    question: "S'agit-il d'une première consultation ou d'un suivi ?",
     valeurs: {
-      premiere: "Nouveau patient",
-      suivi: "Patient déjà suivi",
+      premiere: "Première consultation",
+      suivi: "Suivi",
     },
     ordre: 2,
   },
   {
     code: "documents_fournis",
-    libelle: "Dossier d'inscription en fichier",
-    question: "Avez-vous déjà déposé vos documents d'inscription ?",
-    valeurs: { oui: "Oui — déjà en fichier", non: "Non — encore à fournir" },
+    libelle: "Documents déjà fournis",
+    question: "Avez-vous déjà fourni les documents demandés ?",
+    valeurs: { oui: "Oui", non: "Non" },
     ordre: 3,
   },
   {
     code: "confirmation_recue",
-    libelle: "Confirmation du rendez-vous",
-    question: "Avez-vous reçu une confirmation de rendez-vous d'ApexCare ?",
-    valeurs: { oui: "Oui, confirmé", non: "Pas encore de confirmation" },
+    libelle: "Confirmation du rendez-vous reçue",
+    question: "Avez-vous reçu la confirmation de votre rendez-vous ?",
+    valeurs: { oui: "Oui", non: "Non" },
     ordre: 4,
   },
 ];
 
-/** Politiques SI… ALORS (chaînage avant) */
+/** 3 règles SI… ALORS */
 export const REGLES: Regle[] = [
   {
     id: 1,
     code: "R1",
-    nom: "Rendez-vous non confirmé",
+    nom: "Confirmation du rendez-vous manquante",
     priorite: 1,
     gravite: "bloquant",
     conclusion_fait: "demarche_confirmation",
-    conclusion_libelle: "Action de confirmation",
+    conclusion_libelle: "Démarche de confirmation",
     conclusion_valeur: "requise",
     message:
-      "Appelez le service de planification pour confirmer ce rendez-vous avant de vous déplacer. Les créneaux non confirmés sont libérés automatiquement.",
+      "Confirmez votre rendez-vous auprès du secrétariat avant de vous déplacer.",
     procedure_clinique:
-      "AC-OPS-CONF-01 — L'accueil ne peut pas enregistrer un rendez-vous non confirmé.",
+      "PF-01 : un rendez-vous non confirmé n'est pas validé par le secrétariat.",
     conditions: [
       { fait_code: "confirmation_recue", operateur: "=", valeur: "non" },
     ],
@@ -61,16 +61,16 @@ export const REGLES: Regle[] = [
   {
     id: 2,
     code: "R2",
-    nom: "Dossier d'inscription nouveau patient incomplet",
+    nom: "Documents de première consultation manquants",
     priorite: 2,
     gravite: "bloquant",
     conclusion_fait: "documents_a_apporter",
     conclusion_libelle: "Documents à apporter",
     conclusion_valeur: "pieces_premiere_consultation",
     message:
-      "Apportez une pièce d'identité avec photo, votre carte d'assurance et le dossier d'inscription nouveau patient complété.",
+      "Documents à apporter : pièce d'identité, carte d'assurance maladie (ou mutuelle) et formulaire d'ouverture de dossier.",
     procedure_clinique:
-      "AC-REG-NP-02 — Tout nouveau patient doit disposer d'un dossier d'inscription complet avant l'accueil clinique.",
+      "PF-02 : toute première consultation exige un dossier administratif complet.",
     conditions: [
       { fait_code: "nature_rdv", operateur: "=", valeur: "premiere" },
       { fait_code: "documents_fournis", operateur: "=", valeur: "non" },
@@ -79,16 +79,16 @@ export const REGLES: Regle[] = [
   {
     id: 3,
     code: "R3",
-    nom: "Passage à l'accueil pour ouverture du dossier",
+    nom: "Passage à l'accueil pour l'ouverture du dossier",
     priorite: 3,
     gravite: "conseil",
     conclusion_fait: "accueil_ouverture_dossier",
     conclusion_libelle: "Passage à l'accueil",
     conclusion_valeur: "a_prevoir",
     message:
-      "Prévoyez un passage à l'accueil pour ouvrir votre dossier. Arrivez 20 minutes en avance avec vos documents prêts.",
+      "Prévoyez de passer à l'accueil pour l'ouverture de votre dossier (arrivée conseillée 20 minutes avant).",
     procedure_clinique:
-      "AC-FRD-CHK-03 — Les dossiers nouveaux patients sont numérisés au Welcome Desk A avant la mise en salle.",
+      "PF-03 : les pièces de première consultation sont remises à l'accueil.",
     conditions: [
       {
         fait_code: "documents_a_apporter",
@@ -101,18 +101,18 @@ export const REGLES: Regle[] = [
 
 export const SCENARIOS = {
   A: {
-    titre: "Intake partiel — deux faits seulement",
+    titre: "Simulation — exactement deux faits",
     description:
-      "Le moteur reçoit nouveau patient + documents manquants. Il déduit la liste de documents puis le passage à l'accueil. La confirmation n'est pas inventée.",
+      "nature_rdv = premiere et documents_fournis = non. Déduction R2 puis R3. La confirmation absente n'est pas inventée.",
     faits: { nature_rdv: "premiere", documents_fournis: "non" } as Record<
       string,
       string
     >,
   },
   B: {
-    titre: "Conflit de politiques — deux règles en même temps",
+    titre: "Cas de test — deux règles applicables",
     description:
-      "Confirmation manquante et documents nouveau patient manquants. R1 gagne sur la priorité, puis R2, puis R3 par chaînage.",
+      "R1 et R2 applicables au cycle 1. Le moteur traite R1 en premier (priorité), puis R2, puis R3.",
     faits: {
       type_rdv: "consultation",
       nature_rdv: "premiere",
@@ -121,15 +121,14 @@ export const SCENARIOS = {
     } as Record<string, string>,
   },
   C: {
-    titre: "Signal inconnu — intake incomplet",
+    titre: "Information absente",
     description:
-      "Seule la modalité de visite est connue. Aucune politique n'est forcée ; les réponses manquantes restent inconnues.",
+      "Un seul fait fourni. Aucune règle n'est forcée ; rien n'est inventé.",
     faits: { type_rdv: "consultation" } as Record<string, string>,
   },
   D: {
-    titre: "Parcours libre — patient déjà suivi",
-    description:
-      "Suivi confirmé avec documents en fichier. Aucune action de clearance requise.",
+    titre: "Aucun blocage",
+    description: "Suivi confirmé avec documents : aucune démarche.",
     faits: {
       type_rdv: "consultation",
       nature_rdv: "suivi",

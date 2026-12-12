@@ -16,8 +16,9 @@ const sans = IBM_Plex_Sans({
 });
 
 export const metadata: Metadata = {
-  title: `${BRAND.product} · ${BRAND.org}`,
-  description: `${BRAND.product} — ${BRAND.productLine} pour ${BRAND.network}.`,
+  title: `${BRAND.product} — ${BRAND.subtitle}`,
+  description: `${BRAND.productLine}. Système expert symbolique (faits + règles). ${BRAND.author}.`,
+  authors: [{ name: BRAND.author }],
 };
 
 export default function RootLayout({
@@ -30,16 +31,13 @@ export default function RootLayout({
         <footer className="mt-16 border-t border-line bg-navy text-white">
           <div className="mx-auto flex max-w-6xl flex-wrap items-start justify-between gap-6 px-4 py-10">
             <div>
-              <p className="font-display text-xl">{BRAND.org}</p>
-              <p className="mt-1 text-sm text-white/65">
-                {BRAND.network} · {BRAND.city}
-              </p>
+              <p className="font-display text-xl">{BRAND.product}</p>
+              <p className="mt-1 text-sm text-white/65">{BRAND.subtitle}</p>
             </div>
             <div className="text-sm text-white/70">
               <p>
-                {BRAND.product} · {BRAND.productLine}
+                {BRAND.author} · {BRAND.productLine}
               </p>
-              <p className="mt-1">Service membres {BRAND.support}</p>
               <p className="mt-3 max-w-sm text-xs text-white/45">
                 Guidance administrative uniquement. Ne remplace pas un avis
                 clinique, un diagnostic ou un traitement.

@@ -40,7 +40,7 @@ export function ScenarioButtons({ scenarios }: { scenarios: ScenarioMeta[] }) {
         <section key={s.id} className="shell fade-up p-5 md:p-6">
           <h2 className="font-display text-xl text-navy">
             <span className="mr-2 inline-flex rounded-md bg-navy px-2 py-0.5 text-xs font-bold text-white">
-              LAB-{s.id}
+              {s.id}
             </span>
             {s.titre}
           </h2>
@@ -56,7 +56,7 @@ export function ScenarioButtons({ scenarios }: { scenarios: ScenarioMeta[] }) {
             disabled={loading === s.id}
             className="btn-primary mt-4 px-4 py-2 text-sm"
           >
-            {loading === s.id ? "Exécution…" : "Exécuter le pack"}
+            {loading === s.id ? "…" : "Lancer le moteur"}
           </button>
           {actif === s.id && resultat ? (
             <div className="mt-5 border-t border-line pt-5">
