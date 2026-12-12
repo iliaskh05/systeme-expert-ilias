@@ -1,42 +1,49 @@
 import type { Metadata } from "next";
-import { Fraunces, Source_Sans_3 } from "next/font/google";
+import { IBM_Plex_Sans, Libre_Bodoni } from "next/font/google";
+import { BRAND } from "@/lib/brand";
 import "./globals.css";
 
-const display = Fraunces({
+const display = Libre_Bodoni({
   subsets: ["latin"],
   variable: "--font-display",
   weight: ["500", "600", "700"],
 });
 
-const sans = Source_Sans_3({
+const sans = IBM_Plex_Sans({
   subsets: ["latin"],
   variable: "--font-sans",
   weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
-  title: "Clinique Nord Santé — Système expert RDV | Ilias Kharbouch",
-  description:
-    "Préparation administrative d'un rendez-vous. Système expert symbolique (faits + règles SI…ALORS). Projet pédagogique Ilias Kharbouch.",
-  authors: [{ name: "Ilias Kharbouch" }],
+  title: `${BRAND.product} · ${BRAND.org}`,
+  description: `${BRAND.product} — ${BRAND.productLine} for ${BRAND.network}.`,
 };
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="fr" className={`${display.variable} ${sans.variable}`}>
+    <html lang="en" className={`${display.variable} ${sans.variable}`}>
       <body className="min-h-screen antialiased">
         {children}
-        <footer className="mt-16 border-t border-line/80 bg-white/70 py-8 text-center text-sm text-ink/60">
-          <p className="font-display text-base text-teal">Clinique Nord Santé</p>
-          <p className="mt-1">
-            Projet pédagogique — <strong className="text-ink/80">Ilias Kharbouch</strong>{" "}
-            — Techniques d&apos;IA
-          </p>
-          <p className="mt-1 text-xs">
-            Next.js · Supabase · Vercel — aucun avis médical
-          </p>
+        <footer className="mt-16 border-t border-line bg-navy text-white">
+          <div className="mx-auto flex max-w-6xl flex-wrap items-start justify-between gap-6 px-4 py-10">
+            <div>
+              <p className="font-display text-xl">{BRAND.org}</p>
+              <p className="mt-1 text-sm text-white/65">
+                {BRAND.network} · {BRAND.city}
+              </p>
+            </div>
+            <div className="text-sm text-white/70">
+              <p>{BRAND.product} · {BRAND.productLine}</p>
+              <p className="mt-1">Member Services {BRAND.support}</p>
+              <p className="mt-3 max-w-sm text-xs text-white/45">
+                Administrative guidance only. Not a substitute for clinical advice,
+                diagnosis, or treatment.
+              </p>
+            </div>
+          </div>
         </footer>
       </body>
     </html>

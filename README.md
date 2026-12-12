@@ -1,112 +1,95 @@
-# Système expert RDV — Ilias Kharbouch
+# ApexCare VisitClear
 
-Préparation **administrative** d’un rendez-vous (clinique fictive **Clinique Nord Santé**).  
-Système expert **symbolique** : 4 faits + 3 règles SI… ALORS + chaînage avant.  
-Aucun avis médical. Aucune information inventée (inconnu ≠ faux).
+Pre-visit **administrative clearance** for **ApexCare Health** (Boston IDN).  
+Forward-chaining policy engine: 4 intake signals · 3 IF…THEN policies · conflict resolution · inference audit.
 
-**Stack :** Next.js (App Router) · TypeScript · Supabase · Vercel  
+**Live:** https://systeme-expert-ilias.vercel.app  
 
-**Site :** https://systeme-expert-ilias.vercel.app  
+**Ops brief (HTML download):** [`public/rapport.html`](./public/rapport.html) · site page [/rapport](https://systeme-expert-ilias.vercel.app/rapport)
 
-**Rapport complet (HTML téléchargeable) :** [`public/rapport.html`](./public/rapport.html)  
-→ aussi sur le site : [/rapport](https://systeme-expert-ilias.vercel.app/rapport) (bouton *Télécharger*)
+Author: **Ilias Kharbouch**
 
 ---
 
-## Contenu pédagogique (consignes)
+## Model (course checklist)
 
-| Élément | Contenu |
-|--------|---------|
-| Rôle | Assistant admin. clinique fictive |
-| 4 faits | `type_rdv`, `nature_rdv`, `documents_fournis`, `confirmation_recue` |
-| 3 règles | R1 confirmation · R2 documents 1ʳᵉ · R3 accueil (dépend de R2) |
-| Simulation | Scénario **A** : exactement 2 faits → R2 puis R3 |
-| Conflit | Scénario **B** : R1 et R2 applicables → **R1** (priorité) |
+| Item | Content |
+|------|---------|
+| Role | Pre-visit admin clearance (ApexCare) |
+| 4 facts | `type_rdv`, `nature_rdv`, `documents_fournis`, `confirmation_recue` |
+| 3 rules | R1 confirmation · R2 new-patient docs · R3 front desk (chains from R2) |
+| Simulation | Lab **A** — exactly 2 facts → R2 then R3 |
+| Conflict | Lab **B** — R1 & R2 → R1 first (priority) |
 
-Le **rapport + guide utilisateur + document technique** est dans `public/rapport.html` (pas seulement ce README).
+Full write-up + member/engineering guides: `public/rapport.html`.
 
 ---
 
-## Lancer en local
+## Local
 
 ```bash
 npm install
 cp .env.example .env.local
-# renseigner les clés Supabase (optionnel pour tester l’inférence seule)
 npm run dev
 ```
 
-Ouvrir http://localhost:3000
-
-### Scripts
+http://localhost:3000
 
 ```bash
-npm run build   # build production
-npm run start   # servir le build
+npm run build
+npm run start
 ```
 
 ---
 
-## Variables d’environnement
+## Environment
 
-| Variable | Rôle |
+| Variable | Role |
 |----------|------|
-| `NEXT_PUBLIC_SUPABASE_URL` | URL projet Supabase |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Clé publique |
-| `SUPABASE_SERVICE_ROLE_KEY` | Écriture serveur (recommandé) |
+| `NEXT_PUBLIC_SUPABASE_URL` | Supabase project URL |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Public key |
+| `SUPABASE_SERVICE_ROLE_KEY` | Server writes (recommended) |
 
-Sans ces variables, l’inférence fonctionne quand même (pas de persistance).
+Engine runs without env; audit persistence needs Supabase.
 
 ---
 
 ## Supabase
 
-1. Créer un projet Supabase (ou utiliser un existant).
-2. Exécuter le SQL de `supabase/migrations/001_systeme_expert.sql`  
-   (SQL Editor, ou CLI après `supabase link`).
-3. Tables créées : `consultations`, `faits_consultation`, `trace_inference`.
+Run `supabase/migrations/001_systeme_expert.sql` (SQL Editor or CLI after `supabase link`).
+
+Tables: `consultations`, `faits_consultation`, `trace_inference`.
 
 ---
 
-## Déployer sur Vercel
+## Vercel
 
-1. Relier le dépôt GitHub `iliaskh05/systeme-expert-ilias`.
-2. Ajouter les 3 variables d’environnement (Production + Preview).
-3. Déployer :
-
-```bash
-vercel --prod
-```
-
-Ou simplement `git push` si le projet est déjà lié à Vercel.
+1. Connect `iliaskh05/systeme-expert-ilias`
+2. Set the three env vars (Production + Preview)
+3. `vercel --prod` or push to `master`
 
 ---
 
-## Pages de l’application
+## Routes
 
-| Route | Description |
-|-------|-------------|
-| `/` | Questionnaire + inférence + trace |
-| `/base` | Faits et règles |
-| `/scenarios` | Scénarios A–D (démo cours) |
-| `/rapport` | Livrable + téléchargement HTML |
-| `/rapport.html` | Rapport standalone (guides user + tech) |
+| Path | Purpose |
+|------|---------|
+| `/` | Guided intake + VisitClear |
+| `/base` | Policy library |
+| `/scenarios` | Clearance labs A–D |
+| `/rapport` | Ops brief + download |
+| `/rapport.html` | Standalone HTML brief |
 
-API : `POST /api/inferer` · `GET /api/scenario?id=A`
+API: `POST /api/inferer` · `GET /api/scenario?id=A`
 
 ---
 
-## Structure utile
+## Layout
 
 ```
-src/lib/moteur.ts          # chaînage avant
-src/lib/connaissances.ts   # faits, règles, scénarios
-src/lib/persist.ts         # écriture Supabase
-src/app/api/               # routes API
-public/rapport.html        # rapport téléchargeable
-supabase/migrations/       # schéma SQL
+src/lib/brand.ts           # ApexCare / VisitClear
+src/lib/moteur.ts          # forward chaining
+src/lib/connaissances.ts   # facts, policies, labs
+src/lib/persist.ts         # Supabase audit
+public/rapport.html        # downloadable brief
 ```
-
----
-
-Réalisé par **Ilias Kharbouch** — Techniques d’IA.

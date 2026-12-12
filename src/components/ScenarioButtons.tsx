@@ -24,11 +24,11 @@ export function ScenarioButtons({ scenarios }: { scenarios: ScenarioMeta[] }) {
     try {
       const res = await fetch(`/api/scenario?id=${encodeURIComponent(id)}`);
       const data = await res.json();
-      if (!data.ok) throw new Error(data.erreur || "Erreur");
+      if (!data.ok) throw new Error(data.erreur || "Run failed");
       setResultat(data.resultat);
     } catch (e) {
       setResultat(null);
-      setErreur(e instanceof Error ? e.message : "Erreur");
+      setErreur(e instanceof Error ? e.message : "Error");
     } finally {
       setLoading(null);
     }
@@ -37,14 +37,14 @@ export function ScenarioButtons({ scenarios }: { scenarios: ScenarioMeta[] }) {
   return (
     <div className="space-y-4">
       {scenarios.map((s) => (
-        <section key={s.id} className="panel animate-rise p-5">
-          <h2 className="font-display text-lg font-semibold text-teal">
-            <span className="mr-2 inline-flex rounded-md bg-teal px-2 py-0.5 text-xs font-bold text-white">
-              {s.id}
+        <section key={s.id} className="shell fade-up p-5 md:p-6">
+          <h2 className="font-display text-xl text-navy">
+            <span className="mr-2 inline-flex rounded-md bg-navy px-2 py-0.5 text-xs font-bold text-white">
+              LAB-{s.id}
             </span>
             {s.titre}
           </h2>
-          <p className="mt-2 text-sm text-ink/65">{s.description}</p>
+          <p className="mt-2 text-sm text-muted">{s.description}</p>
           <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-ink/80">
             {s.faitsLabels.map((l) => (
               <li key={l}>{l}</li>
@@ -56,7 +56,7 @@ export function ScenarioButtons({ scenarios }: { scenarios: ScenarioMeta[] }) {
             disabled={loading === s.id}
             className="btn-primary mt-4 px-4 py-2 text-sm"
           >
-            {loading === s.id ? "…" : "Lancer le moteur"}
+            {loading === s.id ? "Running…" : "Execute pack"}
           </button>
           {actif === s.id && resultat ? (
             <div className="mt-5 border-t border-line pt-5">

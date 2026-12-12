@@ -1,8 +1,7 @@
 import { NextResponse } from "next/server";
-import { FAITS, REGLES } from "@/lib/connaissances";
+import { FAITS, REGLES, faitsIndexes } from "@/lib/connaissances";
 import { executerInference } from "@/lib/moteur";
 import { enregistrerConsultation } from "@/lib/persist";
-import { faitsIndexes } from "@/lib/connaissances";
 
 export async function POST(req: Request) {
   try {
@@ -15,13 +14,13 @@ export async function POST(req: Request) {
       if (valeur === null || valeur === "") continue;
       if (typeof valeur !== "string" || !(code in index)) {
         return NextResponse.json(
-          { ok: false, erreur: `Fait invalide : ${code}` },
+          { ok: false, erreur: `Invalid signal: ${code}` },
           { status: 400 },
         );
       }
       if (!(valeur in index[code].valeurs)) {
         return NextResponse.json(
-          { ok: false, erreur: `Valeur invalide pour ${code}` },
+          { ok: false, erreur: `Invalid value for ${code}` },
           { status: 400 },
         );
       }
@@ -30,7 +29,7 @@ export async function POST(req: Request) {
 
     if (Object.keys(faits).length === 0) {
       return NextResponse.json(
-        { ok: false, erreur: "Renseignez au moins un fait." },
+        { ok: false, erreur: "Provide at least one intake signal." },
         { status: 400 },
       );
     }
@@ -43,7 +42,7 @@ export async function POST(req: Request) {
   } catch (e) {
     console.error(e);
     return NextResponse.json(
-      { ok: false, erreur: "Erreur serveur." },
+      { ok: false, erreur: "Server error." },
       { status: 500 },
     );
   }

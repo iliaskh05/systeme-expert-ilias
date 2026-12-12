@@ -6,7 +6,7 @@ export async function GET(req: Request) {
   const id = new URL(req.url).searchParams.get("id") ?? "";
   if (!(id in SCENARIOS)) {
     return NextResponse.json(
-      { ok: false, erreur: "Scénario inconnu." },
+      { ok: false, erreur: "Unknown lab pack." },
       { status: 404 },
     );
   }

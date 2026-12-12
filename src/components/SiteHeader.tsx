@@ -1,45 +1,53 @@
 import Link from "next/link";
+import { BRAND } from "@/lib/brand";
 
 const links = [
-  { href: "/", label: "Vérifier mon dossier" },
-  { href: "/base", label: "Base de connaissances" },
-  { href: "/scenarios", label: "Simulation" },
-  { href: "/rapport", label: "Rapport" },
+  { href: "/", label: "Clear my visit" },
+  { href: "/base", label: "Policy library" },
+  { href: "/scenarios", label: "Clearance labs" },
+  { href: "/rapport", label: "Ops brief" },
 ];
 
 export function SiteHeader({ page }: { page: string }) {
   return (
     <header className="sticky top-0 z-40">
-      <div className="border-b border-white/10 bg-teal-deep/95 text-white backdrop-blur-md">
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-4 py-3.5">
-          <div className="animate-rise">
-            <p className="font-display text-lg font-semibold tracking-tight">
-              Clinique Nord Santé
-            </p>
-            <p className="text-xs text-white/70">
-              Système expert administratif — Ilias Kharbouch
-            </p>
-          </div>
-          <nav className="flex flex-wrap gap-1 text-sm">
-            {links.map((l) => (
-              <Link
-                key={l.href}
-                href={l.href}
-                className={
-                  page === l.href
-                    ? "rounded-lg bg-white px-3 py-1.5 font-semibold text-teal"
-                    : "rounded-lg px-3 py-1.5 text-white/85 hover:bg-white/10"
-                }
-              >
-                {l.label}
-              </Link>
-            ))}
-          </nav>
+      <div className="bg-navy text-white">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-2 text-[11px] text-white/55">
+          <span>
+            {BRAND.network} · {BRAND.city}
+          </span>
+          <span>Secure session · Member Services {BRAND.support}</span>
         </div>
-      </div>
-      <div className="border-b border-amber-brand/25 bg-[#fff4ec] px-4 py-2 text-center text-xs text-[#7a3a14]">
-        Outil administratif d&apos;une clinique fictive — aucun avis médical,
-        aucune information inventée.
+        <div className="border-t border-white/10">
+          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3.5">
+            <div>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-blue-bright">
+                {BRAND.org}
+              </p>
+              <p className="font-display text-xl leading-tight">
+                {BRAND.product}
+                <span className="ml-2 text-sm font-sans font-normal text-white/55">
+                  {BRAND.productLine}
+                </span>
+              </p>
+            </div>
+            <nav className="flex flex-wrap gap-1 text-sm">
+              {links.map((l) => (
+                <Link
+                  key={l.href}
+                  href={l.href}
+                  className={
+                    page === l.href
+                      ? "rounded-full bg-white px-3.5 py-1.5 font-semibold text-navy"
+                      : "rounded-full px-3.5 py-1.5 text-white/80 hover:bg-white/10"
+                  }
+                >
+                  {l.label}
+                </Link>
+              ))}
+            </nav>
+          </div>
+        </div>
       </div>
     </header>
   );
